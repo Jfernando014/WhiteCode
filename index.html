@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhiteCode — Tecnología Limpia, Clara y Bien Construida | Popayán</title>
+  <meta name="description" content="WhiteCode es una empresa de ingeniería de software inspirada en la pureza arquitectónica colonial de Popayán y el rigor del código contemporáneo.">
+  <meta name="keywords" content="WhiteCode, Popayán, Software, Clean Architecture, Ingeniería, Desarrollo Web, Cloud, Unicauca">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Hoja de Estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       NAVBAR FLOTANTE
+       ========================================================================== -->
+  <header class="navbar-wrapper">
+    <nav class="navbar" id="main-nav">
+      <a href="#hero" class="nav-brand" aria-label="WhiteCode Inicio">
+        <span class="nav-logo-icon">{ }</span>
+        <span>WHITE CODE</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">Inicio</a></li>
+        <li><a href="#identidad" class="nav-link">Identidad</a></li>
+        <li><a href="#pilares" class="nav-link">Pilares</a></li>
+        <li><a href="#equipo" class="nav-link">Equipo</a></li>
+        <li><a href="#servicios" class="nav-link">Servicios</a></li>
+        <li><a href="#valores" class="nav-link">Valores</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#contacto" class="btn btn-primary btn-sm">Iniciar Proyecto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         HERO SECTION: POPAYÁN BLUR PROGRESSION
+         ========================================================================== -->
+    <section class="hero-section" id="hero">
+      <!-- Capa de imagen panorámica de Popayán con desenfoque dinámico -->
+      <div class="hero-bg-wrapper">
+        <img 
+          src="assets/images/popayan_hero.jpg" 
+          alt="Panorámica del centro histórico colonial de Popayán, Ciudad Blanca" 
+          class="hero-bg-image"
+          id="hero-bg"
+        >
+      </div>
+      <!-- Gradiente y filtro de desenfoque al scrollear -->
+      <div class="hero-gradient-overlay" id="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <!-- Columna Izquierda: Mensaje Principal y Métricas -->
+        <div class="hero-text">
+          <div class="badge-tag">
+            <span class="dot"></span>
+            <span>Innovación de Software con Raíces en Popayán</span>
+          </div>
+
+          <h1 class="hero-title">
+            Transformamos ideas en soluciones mediante tecnología limpia, clara y bien construida.
+          </h1>
+
+          <div class="hero-quote-card">
+            <p>
+              Desarrollo de software a la medida, arquitectura escalable y soluciones digitales concebidas desde la Ciudad Blanca con alcance global.
+            </p>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#contacto" class="btn btn-primary">
+              <span>Iniciar Proyecto</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#equipo" class="btn btn-secondary">Conoce Nuestro Equipo</a>
+          </div>
+
+          <div class="hero-stats-row">
+            <div class="stat-item">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Código Limpio</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">+15</span>
+              <span class="stat-label">Soluciones</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">99.9%</span>
+              <span class="stat-label">Disponibilidad</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Tarjeta Visual Flotante -->
+        <div class="hero-visual-card">
+          <div class="card-header-bar">
+            <div class="card-status">
+              <span class="dot" style="background:#10b981; width:8px; height:8px; border-radius:50%;"></span>
+              <span>WhiteCode Engineering Suite</span>
+            </div>
+            <div class="card-window-controls">
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+            </div>
+          </div>
+
+          <div class="feature-pill-list">
+            <div class="feature-pill-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Clean Architecture & Principios SOLID</span>
+            </div>
+            <div class="feature-pill-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Rendimiento Optimizado & Baja Latencia</span>
+            </div>
+            <div class="feature-pill-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Seguridad por Diseño & DevOps Continuo</span>
+            </div>
+          </div>
+
+          <div class="card-preview-media">
+            <img src="assets/images/popayan_hero.jpg" alt="Centro Histórico de Popayán">
+            <div class="card-preview-caption">
+              <span>Popayán, Cauca — Sede de Desarrollo</span>
+              <span style="font-family:monospace; opacity:0.85;">v2.4_PROD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN: IDENTIDAD DE MARCA (SÍNTESIS VISUAL)
+         ========================================================================== -->
+    <section class="section section-muted" id="identidad">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-tag">
+            <span class="dot"></span>
+            <span>Identidad & Esencia de Marca</span>
+          </div>
+          <h2 class="section-title">La Síntesis Visual de Nuestra Herencia y Código</h2>
+          <p class="section-subtitle">
+            La unión armónica entre la tradición arquitectónica colonial de Popayán y la elegancia y precisión del software contemporáneo.
+          </p>
+        </div>
+
+        <div class="brand-showcase-card">
+          <div class="brand-emblem-container">
+            <img 
+              src="assets/images/whitecode_emblem.jpg" 
+              alt="Emblema WhiteCode: Fusión de Balcón Colonial de Popayán y Llaves de Código" 
+              class="brand-emblem-img"
+            >
+          </div>
+
+          <div class="identity-breakdown-grid">
+            <div class="identity-item-card">
+              <h4>La Pureza de la Ciudad Blanca</h4>
+              <p>
+                Inspirados en la estética limpia, sobria y atemporal de Popayán, reflejada en interfaces despejadas, código sin deuda técnica y soluciones sin ruido visual.
+              </p>
+            </div>
+            <div class="identity-item-card">
+              <h4>El Balcón & La Estructura</h4>
+              <p>
+                Representa los cimientos firmes, la perspectiva estratégica hacia el futuro y el cobijo de soluciones robustas concebidas para perdurar en el tiempo.
+              </p>
+            </div>
+            <div class="identity-item-card">
+              <h4>Las Llaves del Código { }</h4>
+              <p>
+                El lenguaje universal de la ingeniería de software: modularidad, lógica rigurosa y encapsulación limpia para sistemas de alta disponibilidad.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN: PILARES TÉCNICOS
+         ========================================================================== -->
+    <section class="section" id="pilares">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-tag">
+            <span class="dot"></span>
+            <span>Filosofía de Desarrollo</span>
+          </div>
+          <h2 class="section-title">La síntesis entre la pureza colonial y el rigor del software contemporáneo</h2>
+          <p class="section-subtitle">
+            En WhiteCode unimos la serenidad, pulcritud y dignidad de la Ciudad Blanca con los estándares más exigentes de la ingeniería moderna global.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div>
+              <div class="pillar-monogram">L</div>
+              <h3>Ingeniería sin Fricciones</h3>
+              <p>
+                Desarrollamos soluciones que combinan simplicidad funcional con alto rendimiento técnico. Garantizamos código mantenible, arquitecturas desacopladas y un ciclo de vida con mínimos costos de evolución.
+              </p>
+            </div>
+            <a href="#servicios" class="pillar-link">
+              <span>Explorar principios de código</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </div>
+
+          <div class="pillar-card">
+            <div>
+              <div class="pillar-monogram">M</div>
+              <h3>Arquitecturas de Vanguardia</h3>
+              <p>
+                Diseñamos ecosistemas tecnológicos modernos empleando patrones de microservicios, cloud computing, resiliencia ante fallos e integración continua para certificar disponibilidad 24/7 y seguridad sólida.
+              </p>
+            </div>
+            <a href="#servicios" class="pillar-link">
+              <span>Conocer stack tecnológico</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN: FOTOGRAFÍA OFICIAL DEL EQUIPO
+         ========================================================================== -->
+    <section class="section section-muted" id="fotografia">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-tag">
+            <span class="dot"></span>
+            <span>Nuestro Equipo en la Ciudad Blanca</span>
+          </div>
+          <h2 class="section-title">Fotografía Oficial del Equipo WhiteCode</h2>
+          <p class="section-subtitle">
+            Ingenieros y desarrolladores apasionados por crear tecnología de impacto, vinculados a la tradición académica y técnica del departamento del Cauca.
+          </p>
+        </div>
+
+        <div class="official-photo-card">
+          <div class="photo-floating-tag">
+            <span class="dot" style="background:#10b981; width:7px; height:7px; border-radius:50%;"></span>
+            <span>Claustro Colonial Santo Domingo — Popayán</span>
+          </div>
+
+          <div class="official-photo-media">
+            <img 
+              src="assets/images/team_official.jpg" 
+              alt="Fotografía oficial del equipo de ingenieros WhiteCode en Popayán"
+            >
+          </div>
+
+          <div class="photo-caption-bar">
+            <div class="photo-caption-text">
+              <h4>Ingeniería de Software • Innovación Local • Proyección Global</h4>
+              <p>Un equipo multidisciplinario forjado con los más altos estándares de calidad de software y compromiso con el éxito de nuestros clientes.</p>
+            </div>
+            <div class="photo-badge-cta">
+              <a href="#equipo" class="btn btn-secondary btn-sm">Ver Perfiles Individuales</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN: ROLES DEL EQUIPO (VISOR INTERACTIVO)
+         ========================================================================== -->
+    <section class="section" id="equipo">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-tag">
+            <span class="dot"></span>
+            <span>Especialización & Talento</span>
+          </div>
+          <h2 class="section-title">El Equipo de Desarrollo y sus Roles</h2>
+          <p class="section-subtitle">
+            Perfiles especializados en cada etapa del ciclo de vida del software para garantizar resultados de clase mundial.
+          </p>
+        </div>
+
+        <div class="team-showcase-container">
+          <div class="member-info-content">
+            <div class="team-nav-dots">
+              <button class="team-dot-btn active" data-index="0" aria-label="Ver Perfil 1"></button>
+              <button class="team-dot-btn" data-index="1" aria-label="Ver Perfil 2"></button>
+              <button class="team-dot-btn" data-index="2" aria-label="Ver Perfil 3"></button>
+            </div>
+
+            <span class="member-role-badge" id="team-role-badge">Liderazgo & Arquitectura</span>
+            <h3 class="member-name" id="team-member-name">Juan Fernando Hurtado</h3>
+            <p class="member-title" id="team-member-title">Arquitecto Líder de Software & Full Stack</p>
+            <p class="member-bio" id="team-member-bio">
+              Especialista en diseño de arquitecturas escalables, Clean Architecture y sistemas distribuidos. Apasionado por la elegancia de la ingeniería limpia y la creación de soluciones sólidas concebidas desde la Ciudad Blanca con alcance internacional.
+            </p>
+
+            <div class="member-skills-title">Competencias Clave & Stack:</div>
+            <div class="skills-tags-wrap" id="team-skills-list">
+              <!-- Renderizado dinámico vía script.js -->
+            </div>
+
+            <div class="team-controls-row">
+              <button class="team-arrow-btn" id="team-prev-btn" aria-label="Anterior miembro">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button class="team-arrow-btn" id="team-next-btn" aria-label="Siguiente miembro">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="team-portrait-wrapper">
+            <img 
+              src="assets/images/member_lead.jpg" 
+              alt="Fotografía de Juan Fernando Hurtado - WhiteCode" 
+              class="team-portrait-img" 
+              id="team-member-portrait"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN: SERVICIOS DE INGENIERÍA ESPECIALIZADA
+         ========================================================================== -->
+    <section class="section section-muted" id="servicios">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-tag">
+            <span class="dot"></span>
+            <span>Nuestras Capacidades</span>
+          </div>
+          <h2 class="section-title">Servicios de Ingeniería Especializada</h2>
+          <p class="section-subtitle">
+            Soluciones de ingeniería integral diseñadas para transformar organizaciones mediante código de alta precisión y arquitecturas duraderas.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Servicio 1 -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3>Desarrollo de Software a la Medida</h3>
+              <p>
+                Construcción de aplicaciones empresariales, plataformas web escalables y APIs con Clean Architecture para resolver necesidades específicas de tu modelo operativo.
+              </p>
+            </div>
+            <div class="service-tags">
+              <span class="service-mini-tag">Web Platforms</span>
+              <span class="service-mini-tag">Microservicios</span>
+              <span class="service-mini-tag">APIs REST</span>
+            </div>
+          </div>
+
+          <!-- Servicio 2 -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                </svg>
+              </div>
+              <h3>Arquitectura Cloud & DevOps</h3>
+              <p>
+                Diseño de infraestructura elástica en AWS/GCP, automatización de tuberías CI/CD seguras y contenerización con Docker y Kubernetes para entregas sin tiempo de inactividad.
+              </p>
+            </div>
+            <div class="service-tags">
+              <span class="service-mini-tag">AWS Cloud</span>
+              <span class="service-mini-tag">Docker / K8s</span>
+              <span class="service-mini-tag">CI/CD</span>
+            </div>
+          </div>
+
+          <!-- Servicio 3 -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <h3>Modernización de Sistemas Legacy</h3>
+              <p>
+                Transición estratégica de sistemas monolíticos hacia arquitecturas modernas y desacopladas sin interrupción de la continuidad de tu negocio ni pérdida de datos.
+              </p>
+            </div>
+            <div class="service-tags">
+              <span class="service-mini-tag">Refactoring</span>
+              <span class="service-mini-tag">Migración</span>
+              <span class="service-mini-tag">Event-Driven</span>
+            </div>
+          </div>
+
+          <!-- Servicio 4 -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3>Consultoría & Auditoría de Código</h3>
+              <p>
+                Análisis estático exhaustivo de seguridad (OWASP), optimización de latencia en bases de datos y evaluación de patrones de diseño para maximizar mantenibilidad.
+              </p>
+            </div>
+            <div class="service-tags">
+              <span class="service-mini-tag">Code Review</span>
+              <span class="service-mini-tag">Pentesting</span>
+              <span class="service-mini-tag">Performance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN: VALORES Y POLÍTICAS CORPORATIVAS
+         ========================================================================== -->
+    <section class="section" id="valores">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-tag">
+            <span class="dot"></span>
+            <span>Cultura & Principios</span>
+          </div>
+          <h2 class="section-title">Valores y Políticas Corporativas</h2>
+          <p class="section-subtitle">
+            El marco de rigor técnico, transparencia y compromiso que orienta cada una de nuestras decisiones arquitectónicas y profesionales.
+          </p>
+        </div>
+
+        <!-- Grupo 1: Ética y Transparencia -->
+        <div class="values-category-block">
+          <div class="category-header">
+            <span class="category-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </span>
+            <h3>Ética, Transparencia & Gobernanza</h3>
+          </div>
+          <div class="values-row-grid">
+            <div class="value-card">
+              <h4>Ética Profesional</h4>
+              <p>Honestidad rigurosa en cada estimación, tiempos de entrega y recomendaciones arquitectónicas sin sobrecostos artificiales.</p>
+            </div>
+            <div class="value-card">
+              <h4>Claridad Absoluta</h4>
+              <p>Documentación técnica cristalina y comunicación sin opacidad, asegurando que tu equipo comprenda siempre el estado real del proyecto.</p>
+            </div>
+            <div class="value-card">
+              <h4>Responsabilidad de Datos</h4>
+              <p>Privacidad por defecto y cumplimiento con estándares internacionales de protección de datos confidenciales de nuestros clientes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grupo 2: Rigor Técnico -->
+        <div class="values-category-block">
+          <div class="category-header">
+            <span class="category-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </span>
+            <h3>Rigor Técnico & Estándares de Ingeniería</h3>
+          </div>
+          <div class="values-row-grid">
+            <div class="value-card">
+              <h4>Código Limpio (Clean Code)</h4>
+              <p>Arquitectura guiada por dominio, pruebas unitarias automatizadas y cero compromisos ante atajos que generen deuda técnica.</p>
+            </div>
+            <div class="value-card">
+              <h4>Seguridad Proactiva</h4>
+              <p>Buenas prácticas de ciberseguridad integradas desde la primera línea de código para proteger activos críticos de información.</p>
+            </div>
+            <div class="value-card">
+              <h4>Escalabilidad Robusta</h4>
+              <p>Diseño enfocado en alta concurrencia y baja latencia, garantizando un crecimiento sin cuellos de botella inesperados.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grupo 3: Cultura de Innovación -->
+        <div class="values-category-block">
+          <div class="category-header">
+            <span class="category-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </span>
+            <h3>Cultura de Innovación & Mejora Continua</h3>
+          </div>
+          <div class="values-row-grid">
+            <div class="value-card">
+              <h4>Aprendizaje Continuo</h4>
+              <p>Adopción y evaluación proactiva de tecnologías emergentes para ofrecer siempre las soluciones más competitivas del mercado.</p>
+            </div>
+            <div class="value-card">
+              <h4>Enfoque Colaborativo</h4>
+              <p>Metodologías ágiles adaptadas a las dinámicas del cliente con comunicación abierta, iterativa y retroalimentación constante.</p>
+            </div>
+            <div class="value-card">
+              <h4>Impacto Regional & Global</h4>
+              <p>Impulso al talento en ingeniería de Popayán y el Cauca, entregando soluciones de clase mundial desde nuestra ciudad natal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN: CONTACTO TÉCNICO
+         ========================================================================== -->
+    <section class="section section-muted" id="contacto">
+      <div class="container">
+        <div class="contact-section-grid">
+          <!-- Información y Canales -->
+          <div class="contact-info-panel">
+            <div class="badge-tag">
+              <span class="dot"></span>
+              <span>Canal Directo de Ingeniería</span>
+            </div>
+            <h2>Iniciemos una conversación técnica</h2>
+            <p>
+              Cuéntanos sobre tu visión o desafío tecnológico. Analizamos los requerimientos con rigor de ingeniería y te proponemos una solución clara, viable y escalable.
+            </p>
+
+            <div class="contact-details-list">
+              <div class="contact-detail-item">
+                <div class="detail-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div class="detail-text">
+                  <h5>Correo Electrónico</h5>
+                  <p>contacto@whitecode.co</p>
+                </div>
+              </div>
+
+              <div class="contact-detail-item">
+                <div class="detail-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <div class="detail-text">
+                  <h5>Sede Principal</h5>
+                  <p>Popayán, Cauca — Colombia</p>
+                </div>
+              </div>
+
+              <div class="contact-detail-item">
+                <div class="detail-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div class="detail-text">
+                  <h5>SLA de Respuesta</h5>
+                  <p>Respuesta inicial en menos de 24 horas</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario de Contacto -->
+          <div>
+            <form class="contact-form" id="technical-contact-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="contact-name" class="form-label">Nombre y Apellido *</label>
+                  <input type="text" id="contact-name" class="form-input" placeholder="Ej. Carlos Martínez" required>
+                </div>
+                <div class="form-group">
+                  <label for="contact-email" class="form-label">Correo Profesional *</label>
+                  <input type="email" id="contact-email" class="form-input" placeholder="carlos@empresa.com" required>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="contact-service" class="form-label">Área de Interés *</label>
+                  <select id="contact-service" class="form-select" required>
+                    <option value="" disabled selected>Selecciona un servicio</option>
+                    <option value="desarrollo">Desarrollo de Software a la Medida</option>
+                    <option value="cloud">Arquitectura Cloud & DevOps</option>
+                    <option value="legacy">Modernización de Sistemas Legacy</option>
+                    <option value="auditoria">Consultoría & Auditoría de Código</option>
+                    <option value="otro">Otro Requerimiento Técnico</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="contact-budget" class="form-label">Tiempo Estimado</label>
+                  <select id="contact-budget" class="form-select">
+                    <option value="inmediato">Inicio Inmediato (&lt; 1 mes)</option>
+                    <option value="trimestre">Próximo Trimestre (1 - 3 meses)</option>
+                    <option value="exploracion">Fase de Exploración Técnica</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Descripción del Desafío o Requerimientos *</label>
+                <textarea id="contact-message" class="form-textarea" placeholder="Describe brevemente los objetivos, tecnologías deseadas o retos actuales de tu plataforma..." required></textarea>
+              </div>
+
+              <label class="form-checkbox-label">
+                <input type="checkbox" required>
+                <span>Acepto las políticas de privacidad y el tratamiento confidencial de datos conforme a la legislación vigente.</span>
+              </label>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                <span>Enviar Consulta Técnica</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top-row">
+        <div class="footer-brand">
+          <span class="nav-logo-icon">{ }</span>
+          <span>WHITE CODE</span>
+        </div>
+
+        <div class="footer-status-indicator">
+          <span class="status-dot-pulse"></span>
+          <span>Sistemas 100% Operativos</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <p>© 2026 WhiteCode Engineering. Desarrollado con excelencia desde Popayán, Colombia.</p>
+        <ul class="footer-links">
+          <li><a href="#identidad">Identidad</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#valores">Políticas</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast de Notificación -->
+  <div class="toast-alert" id="toast-notification" role="alert" aria-live="polite">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span>¡Consulta técnica enviada con éxito! Nos comunicaremos en menos de 24 horas.</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
