@@ -849,11 +849,12 @@ img {
 .team-nav-dots {
   display: flex;
   gap: 0.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
+  align-items: center;
 }
 
 .team-dot-btn {
-  width: 38px;
+  width: 24px;
   height: 6px;
   border-radius: 4px;
   background-color: var(--border-card);
@@ -864,7 +865,19 @@ img {
 
 .team-dot-btn.active {
   background-color: var(--text-primary);
-  width: 54px;
+  width: 44px;
+}
+
+.team-counter-pill {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-card);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  margin-left: auto;
 }
 
 .member-info-content {
@@ -877,42 +890,93 @@ img {
 }
 
 .member-role-badge {
-  display: inline-block;
-  font-size: 0.825rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--text-primary);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-card);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 0.5rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
 }
 
 .member-name {
-  font-size: 2.25rem;
-  margin-bottom: 0.5rem;
+  font-size: 2.1rem;
+  margin-bottom: 0.35rem;
   color: var(--text-primary);
 }
 
 .member-title {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.member-contact-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
   margin-bottom: 1.25rem;
+  font-size: 0.875rem;
+  flex-wrap: wrap;
+}
+
+.member-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.member-contact-link:hover {
+  color: var(--text-primary);
 }
 
 .member-bio {
-  font-size: 1rem;
+  font-size: 0.965rem;
   color: var(--text-secondary);
   line-height: 1.65;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.member-projects-box {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.15rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.member-projects-box strong {
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.member-projects-box span {
+  color: var(--text-secondary);
+  line-height: 1.4;
 }
 
 .member-skills-title {
-  font-size: 0.825rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
 }
 
 .skills-tags-wrap {

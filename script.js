@@ -1,10 +1,11 @@
 /**
- * WHITECODE - INTERACTIVE ENGINE
+ * WHITECODE - INTERACTIVE ENGINE (Versión Oficial Unicauca)
  * Funcionalidades:
- * 1. Desenfoque dinámico y progresivo del Hero (Panorámica de Popayán) según el scroll
- * 2. Visor interactivo del equipo con rotación fluida de perfiles técnicos
- * 3. Navegación fluida y detección de sección activa (ScrollSpy)
- * 4. Validación y feedback visual para el formulario de contacto técnico
+ * 1. Desenfoque dinámico y progresivo del Hero (Popayán) según el scroll
+ * 2. Visor interactivo del equipo con los 6 integrantes oficiales de WhiteCode
+ * 3. Selector de políticas corporativas
+ * 4. Navegación fluida y detección de sección activa (ScrollSpy)
+ * 5. Validación y feedback visual para el formulario de contacto técnico
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -22,15 +23,12 @@ function initHeroScrollBlur() {
   const heroSection = document.getElementById('hero');
   if (!heroSection) return;
 
-  const maxScroll = window.innerHeight * 0.85; // Alcance completo del efecto blur
+  const maxScroll = window.innerHeight * 0.85;
 
   function updateBlur() {
     const scrollY = window.scrollY || window.pageYOffset;
-    
-    // Proporción de 0 a 1
     const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
     
-    // Desenfoque de 0px a 16px en la imagen y de 0px a 12px en el overlay
     const blurAmount = (progress * 16).toFixed(2);
     const overlayBlur = (progress * 10).toFixed(2);
     const scaleAmount = (1.02 + progress * 0.08).toFixed(3);
@@ -41,7 +39,7 @@ function initHeroScrollBlur() {
   }
 
   window.addEventListener('scroll', updateBlur, { passive: true });
-  updateBlur(); // Inicializar estado
+  updateBlur();
 }
 
 /* ==========================================================================
@@ -55,14 +53,12 @@ function initNavbarBehavior() {
   window.addEventListener('scroll', () => {
     const scrollY = window.scrollY;
 
-    // Sombra y opacidad extra al hacer scroll
     if (scrollY > 60) {
       navbar.classList.add('scrolled');
     } else {
       navbar.classList.remove('scrolled');
     }
 
-    // ScrollSpy para marcar el link activo
     let currentId = '';
     sections.forEach(section => {
       const sectionTop = section.offsetTop - 120;
@@ -82,35 +78,86 @@ function initNavbarBehavior() {
 }
 
 /* ==========================================================================
-   3. VISOR INTERACTIVO DEL EQUIPO (TEAM SHOWCASE)
+   3. VISOR INTERACTIVO DEL EQUIPO (6 INTEGRANTES OFICIALES)
    ========================================================================== */
 const teamMembers = [
   {
     id: 0,
-    roleCategory: 'Liderazgo & Arquitectura',
-    name: 'Juan Fernando Hurtado',
-    title: 'Arquitecto Líder de Software & Full Stack',
-    bio: 'Especialista en diseño de arquitecturas escalables, Clean Architecture y sistemas distribuidos. Apasionado por la elegancia de la ingeniería limpia y la creación de soluciones sólidas concebidas desde la Ciudad Blanca con alcance internacional.',
-    skills: ['Clean Architecture', 'Python', 'TypeScript', 'React', 'Docker', 'PostgreSQL', 'Microservicios'],
-    image: 'assets/images/member_lead.jpg'
+    officialRole: 'Líder del Proyecto',
+    name: 'Juan Fernando Portilla Collazos',
+    title: 'Desarrollador de Software & Liderazgo Técnico Full Stack',
+    email: 'jfportilla@unicauca.edu.co',
+    github: 'https://github.com/Jfernando014',
+    portfolio: 'https://bootstrapportfolio-sable.vercel.app/',
+    bio: 'Estudiante de 8.° semestre de Ingeniería de Sistemas orientado a la excelencia técnica y coordinación de equipos. Perfil altamente ordenado en código limpio, toma de decisiones y automatización de procesos integrales. Fuerte enfoque en Frontend y bases sólidas en Backend, bases de datos y microservicios.',
+    projects: 'PiedraAzul (Ganador del curso), ComandasApp (Sector gastronómico), Malla Universitaria (Pensum Unicauca), Tienda E-commerce',
+    skills: ['TypeScript', 'React', 'Vite', 'Angular', 'Clean Code', 'Microservicios', 'Docker', 'Figma'],
+    image: 'assets/images/member_juan_fernando.jpg'
   },
   {
     id: 1,
-    roleCategory: 'Diseño & Frontend Moderno',
-    name: 'Andrea Gómez',
-    title: 'Especialista Frontend & UI Engineering',
-    bio: 'Dedicada al desarrollo de interfaces de usuario modernas, accesibles y de altísimo rendimiento. Con un enfoque meticuloso en tipografía, estética visual, patrones de diseño modulares y microinteracciones fluidas.',
-    skills: ['React / Next.js', 'TypeScript', 'CSS Vanilla & Design Systems', 'Web Performance', 'Figma', 'Jest'],
-    image: 'assets/images/member_frontend.jpg'
+    officialRole: 'Gestor de Calidad',
+    name: 'Santiago Alejandro Hurtado Campo',
+    title: 'Sistemas Distribuidos, Microservicios & Backend',
+    email: 'Santihurtado@unicauca.edu.co',
+    github: 'https://github.com',
+    portfolio: null,
+    bio: 'Estudiante de 8.° semestre con sólida experiencia en proyectos de sistemas distribuidos, arquitecturas desacopladas y aplicaciones web. Aplica buenas prácticas de ingeniería, pruebas automatizadas y criterios rigurosos de accesibilidad y calidad bajo metodologías ágiles Scrum.',
+    projects: 'Sistema de Citas Médicas Piedrazul, Sistema Proyectos de Grado Unicauca, Sistema Microservicios de Audio (Java/Go/RabbitMQ), Sistema Distribuido Transporte',
+    skills: ['Java', 'Go', 'Python', 'Spring Boot', 'NestJS', 'RabbitMQ', 'PostgreSQL', 'Scrum'],
+    image: 'assets/images/member_santiago.jpg'
   },
   {
     id: 2,
-    roleCategory: 'Infraestructura & Datos',
-    name: 'Camilo Meneses',
-    title: 'Ingeniero Backend & Cloud DevOps',
-    bio: 'Experto en desarrollo de microservicios de baja latencia, observabilidad y despliegues elásticos en la nube. Optimiza flujos de integración continua (CI/CD) para garantizar disponibilidad y robustez en entornos de alta demanda.',
-    skills: ['Go', 'Spring Boot', 'AWS & Cloud Native', 'Kubernetes', 'CI/CD Pipelines', 'Redis', 'Kafka'],
-    image: 'assets/images/member_backend.jpg'
+    officialRole: 'Interventor del Proyecto',
+    name: 'Javier Mauricio Solano Páez',
+    title: 'Tecnólogo ADSI & Desarrollador Backend Full Stack',
+    email: 'javiersolano@unicauca.edu.co',
+    github: 'https://github.com',
+    portfolio: null,
+    bio: 'Tecnólogo en Análisis y Desarrollo de Sistemas de Información y estudiante de Ingeniería de Sistemas. Apasionado por construir soluciones eficientes, mantenibles y orientadas al usuario. Supervisa el cumplimiento de compromisos, análisis de riesgos y control de calidad en WhiteCode.',
+    projects: 'Backend Citas Médicas Piedra Azul, Sistema Reservas de Boletería FilmReserve, Sistema de Gestión Terminal de Transportes Popayán',
+    skills: ['Spring Boot', 'Laravel', 'Java', 'PHP', 'TypeScript', 'APIs REST', 'MySQL', 'Angular'],
+    image: 'assets/images/member_solano.jpg'
+  },
+  {
+    id: 3,
+    officialRole: 'Web Master',
+    name: 'José Alejandro Rodríguez Dueñas',
+    title: 'Arquitecturas Distribuidas, Seguridad & Full Stack',
+    email: 'joserodriguezgn@unicauca.edu.co',
+    github: 'https://github.com/joserodriguezgn',
+    portfolio: null,
+    bio: 'Estudiante de 8.° semestre con formación práctica en desarrollo de software backend y frontend, microservicios y streaming distribuido en tiempo real. Gestiona la presencia digital y coherencia arquitectónica de WhiteCode. Certificación de inglés B2.',
+    projects: 'Plataforma Streaming y Reacciones de Audio, App Proyectos de Grado (Microservicios), Plataforma Boletería Cines, Citas Médicas Adultos Mayores',
+    skills: ['Spring Boot', 'Vue.js', 'React', 'Go', 'Keycloak', 'Docker', 'PostgreSQL', 'Microservicios'],
+    image: 'assets/images/member_jose_rodriguez.jpg'
+  },
+  {
+    id: 4,
+    officialRole: 'Moderador del Equipo',
+    name: 'Nicolle Alexandra Montaño Cifuentes',
+    title: 'Frontend, Experiencia de Usuario & Automatización',
+    email: 'nicollemontano@unicauca.edu.co',
+    github: 'https://github.com',
+    portfolio: null,
+    bio: 'Estudiante de 8.° semestre con interés en desarrollo de software, análisis de requerimientos y automatización de flujos de trabajo. Facilita las sesiones de planificación y sincronización del equipo para garantizar una comunicación efectiva y el cumplimiento de metas.',
+    projects: 'Centro Médico Piedra Azul (Pasantía - Frontend & UX), Automatización de Anteproyectos Académicos Universidad del Cauca',
+    skills: ['Angular', 'Spring Boot', 'Tailwind', 'JavaScript', 'HTML/CSS', 'Bases de Datos', 'Microservicios'],
+    image: 'assets/images/member_nicolle.jpg'
+  },
+  {
+    id: 5,
+    officialRole: 'Secretario del Equipo',
+    name: 'José Nicolás Bambague Sánchez',
+    title: 'Desarrollo de Software, Bases de Datos & Gestión',
+    email: 'josebambague@unicauca.edu.co',
+    github: 'https://github.com/nicolas28B',
+    portfolio: null,
+    bio: 'Estudiante de 8.° semestre con vocación por el desarrollo web, inteligencia artificial y gestión de bases de datos relacionales avanzadas. Administra la documentación oficial, actas de acuerdos y trazabilidad de los proyectos de WhiteCode.',
+    projects: 'Sistema Centro Médico Piedrazul (Software III), Sistema de Gestión Empresarial en Java, Modelado y DB Gimnasio en Oracle (Triggers & Vistas)',
+    skills: ['Java', 'SQL', 'Oracle DB', 'HTML/CSS', 'Gestión Documental', 'POO', 'Control de Versiones'],
+    image: 'assets/images/member_nicolas.jpg'
   }
 ];
 
@@ -121,8 +168,12 @@ function initTeamShowcase() {
   const memberName = document.getElementById('team-member-name');
   const memberTitle = document.getElementById('team-member-title');
   const memberBio = document.getElementById('team-member-bio');
+  const memberEmail = document.getElementById('team-member-email');
+  const memberGithub = document.getElementById('team-member-github');
+  const memberProjects = document.getElementById('team-member-projects');
   const memberSkills = document.getElementById('team-skills-list');
   const memberPortrait = document.getElementById('team-member-portrait');
+  const memberCounter = document.getElementById('team-member-counter');
   const dots = document.querySelectorAll('.team-dot-btn');
   const prevBtn = document.getElementById('team-prev-btn');
   const nextBtn = document.getElementById('team-next-btn');
@@ -132,15 +183,32 @@ function initTeamShowcase() {
   function renderMember(index) {
     const member = teamMembers[index];
 
-    // Efecto de fade out
+    // Animación suave fade
     memberName.parentElement.classList.add('fade-out');
     memberPortrait.classList.add('fade-out');
 
     setTimeout(() => {
-      roleBadge.textContent = member.roleCategory;
+      roleBadge.textContent = member.officialRole;
       memberName.textContent = member.name;
       memberTitle.textContent = member.title;
       memberBio.textContent = member.bio;
+      
+      if (memberEmail) {
+        memberEmail.textContent = member.email;
+        memberEmail.href = `mailto:${member.email}`;
+      }
+      
+      if (memberGithub) {
+        memberGithub.href = member.github;
+      }
+
+      if (memberProjects) {
+        memberProjects.textContent = member.projects;
+      }
+
+      if (memberCounter) {
+        memberCounter.textContent = `${index + 1} / ${teamMembers.length}`;
+      }
 
       // Renderizar tags de skills
       memberSkills.innerHTML = member.skills
@@ -148,7 +216,7 @@ function initTeamShowcase() {
         .join('');
 
       memberPortrait.src = member.image;
-      memberPortrait.alt = `Fotografía de ${member.name} - WhiteCode`;
+      memberPortrait.alt = `Fotografía oficial de ${member.name} - WhiteCode`;
 
       // Actualizar dots
       dots.forEach((dot, i) => {
@@ -158,7 +226,7 @@ function initTeamShowcase() {
       // Fade in
       memberName.parentElement.classList.remove('fade-out');
       memberPortrait.classList.remove('fade-out');
-    }, 150);
+    }, 140);
   }
 
   // Event Listeners
@@ -205,7 +273,6 @@ function initContactForm() {
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.innerHTML;
 
-    // Estado cargando
     submitBtn.disabled = true;
     submitBtn.innerHTML = `
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation: spin 1s linear infinite;">
@@ -216,12 +283,10 @@ function initContactForm() {
     `;
 
     setTimeout(() => {
-      // Éxito simulado
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalText;
       form.reset();
 
-      // Mostrar Toast
       if (toast) {
         toast.classList.add('show');
         setTimeout(() => {
