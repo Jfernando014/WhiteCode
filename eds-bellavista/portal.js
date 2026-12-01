@@ -22,6 +22,8 @@
 
   let currentSectionId = 'resumen';
   let galleryFilter = 'all';
+  let installerServiceTab = 'running';
+  let pwaBrowserTab = 'chrome';
   let completedModules = loadSet(STORAGE_COMPLETED_KEY);
   let checkedChecklist = loadSet(STORAGE_CHECKLIST_KEY);
 
@@ -512,12 +514,19 @@
   }
 
   /* ========================================================================
-     INSTALACIÓN VISUAL ESTILO GUÍA ILUSTRADA (4 PASOS HORIZONTALES + GUÍA CON FLECHAS)
+     INSTALACIÓN VISUAL CON CAPTURAS REALES DEL INSTALADOR Y UAC RECONSTRUIDO
      ======================================================================== */
 
   function renderInstall(sec) {
     const installerUrl = CONFIG.installerUrl || '#';
     const installerName = CONFIG.installerFileName || 'GasStationControlSetup.exe';
+    const isRunning = installerServiceTab === 'running';
+    const serviceImg = isRunning
+      ? 'assets/installer/05-servicios-ejecucion.png'
+      : 'assets/installer/06-servicios-detenidos.png';
+    const serviceCaption = isRunning
+      ? 'Panel GasStation Control con servicios en ejecución: acceso local en http://localhost:81/ y botón Copiar enlace para la red LAN.'
+      : 'Panel GasStation Control con servicios detenidos: pulsa «Encender» cuando necesites iniciar los contenedores de producción.';
 
     return `
       ${renderSectionHeader(sec)}
@@ -536,7 +545,7 @@
           <div class="download-hero-copy">
             <span class="overview-hero-eyebrow">Instalador Oficial · Windows 10 / 11 (64-bit)</span>
             <h2>${escapeHtml(installerName)}</h2>
-            <p>Versión ${escapeHtml(CONFIG.version || 'v1.0.0')} · Incluye el servidor local, base de datos PostgreSQL 16 y acceso directo de escritorio.</p>
+            <p>Versión ${escapeHtml(CONFIG.version || 'v1.0.0')} · Instala el controlador de servicios de producción, configura Docker automáticamente y habilita el acceso local y LAN.</p>
           </div>
         </div>
         <div class="download-hero-actions">
@@ -550,111 +559,107 @@
         </div>
       </section>
 
-      <!-- Barra de requisitos limpia (sin pills) -->
+      <!-- Barra de requisitos limpia -->
       <div class="spec-bar" aria-label="Requisitos del sistema">
         <div class="spec-item">
           <span class="spec-label">Sistema operativo</span>
           <strong>Windows 10 / 11 (64-bit)</strong>
         </div>
         <div class="spec-item">
-          <span class="spec-label">Memoria sugerida</span>
-          <strong>8 GB RAM o superior</strong>
+          <span class="spec-label">Espacio y memoria</span>
+          <strong>8 GB RAM · 5,3 MB instalador</strong>
         </div>
         <div class="spec-item">
-          <span class="spec-label">Requisito previo</span>
-          <strong>Docker Desktop activo</strong>
+          <span class="spec-label">Motor de contenedores</span>
+          <strong>Docker Desktop (inicio automático)</strong>
         </div>
         <div class="spec-item">
-          <span class="spec-label">Navegador y red</span>
-          <strong>Chrome / Edge · Wi-Fi local</strong>
+          <span class="spec-label">Puertos de producción</span>
+          <strong>Web :81 · API :8080 (Firewall)</strong>
         </div>
       </div>
 
-      <!-- BLOQUE 1: Tira horizontal ilustrada de 4 pasos (estilo BlueStacks Mobile App) -->
+      <!-- BLOQUE 1: Tira horizontal ilustrada de 4 pasos -->
       <section class="quick-install-section">
         <div class="quick-install-head">
           <h2>Instalación rápida y sencilla</h2>
-          <p>En 4 pasos dejas la plataforma funcionando en el computador de la oficina y lista para la tablet.</p>
+          <p>En 4 pasos dejas el servidor de producción activo en el PC de la oficina y listo para abrir en cualquier navegador o tablet.</p>
         </div>
 
         <div class="quick-install-grid">
-          <!-- PASO 1 -->
           <div class="qi-col">
             <div class="qi-step-marker">Paso 1</div>
             <div class="qi-card">
-              <p class="qi-title">Descarga el archivo <strong>.exe</strong> en el PC de la oficina.</p>
+              <p class="qi-title">Descarga el <strong>.exe</strong> y autoriza permisos de administrador (<strong>Sí</strong>).</p>
               <div class="qi-graphic" aria-hidden="true">
-                <div class="ui-mock-download">
-                  <div class="ui-mock-file-row">
-                    <span class="ui-mock-exe-icon">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    </span>
-                    <div class="ui-mock-file-meta">
-                      <strong>GasStationControlSetup.exe</strong>
-                      <span>Descarga completada · 2,5 MB</span>
+                <div class="ui-mock-uac-mini">
+                  <div class="ui-mock-uac-mini-head">Control de cuentas de usuario</div>
+                  <div class="ui-mock-uac-mini-body">
+                    <strong>GasStationControlSetup.exe</strong>
+                    <div class="ui-mock-uac-mini-btns">
+                      <span class="is-yes">Sí</span>
+                      <span>No</span>
                     </div>
-                  </div>
-                  <div class="ui-mock-progress"><span></span></div>
-                  <div class="ui-mock-bar-foot">
-                    <span>100%</span>
-                    <span class="ui-mock-link">Abrir carpeta</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- PASO 2 -->
           <div class="qi-col">
             <div class="qi-step-marker">Paso 2</div>
             <div class="qi-card">
-              <p class="qi-title">Haz doble clic y acepta el aviso de Windows.</p>
-              <div class="qi-graphic" aria-hidden="true">
-                <div class="ui-mock-smart">
-                  <div class="ui-mock-smart-head">Windows Defender SmartScreen</div>
-                  <div class="ui-mock-smart-body">
-                    <span>Aplicación interna WhiteCode</span>
-                    <div class="ui-mock-smart-actions">
-                      <span class="ui-mock-ghost-btn">Más información</span>
-                      <span class="ui-mock-orange-btn">Ejecutar</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PASO 3 -->
-          <div class="qi-col">
-            <div class="qi-step-marker">Paso 3</div>
-            <div class="qi-card">
-              <p class="qi-title">Pulsa <strong>«Instalar»</strong> en el asistente paso a paso.</p>
+              <p class="qi-title">Confirma la carpeta de destino y pulsa <strong>Instalar</strong>.</p>
               <div class="qi-graphic" aria-hidden="true">
                 <div class="ui-mock-wizard">
                   <div class="ui-mock-wizard-brand">
                     <span class="ui-mock-app-sq"></span>
                     <div>
-                      <strong>EDS Bellavista</strong>
-                      <span>Instalador v1.0</span>
+                      <strong>GasStation Control 1.0.0</strong>
+                      <span>C:\Program Files\GasStationControl</span>
                     </div>
                   </div>
-                  <span class="ui-mock-cta-wide">Instalar ahora</span>
+                  <span class="ui-mock-cta-wide">Instalar</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- PASO 4 -->
+          <div class="qi-col">
+            <div class="qi-step-marker">Paso 3</div>
+            <div class="qi-card">
+              <p class="qi-title">Espera la preparación automática de Docker y pulsa <strong>Finalizar</strong>.</p>
+              <div class="qi-graphic" aria-hidden="true">
+                <div class="ui-mock-download">
+                  <div class="ui-mock-file-row">
+                    <span class="ui-mock-exe-icon">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                    </span>
+                    <div class="ui-mock-file-meta">
+                      <strong>Construyendo contenedores</strong>
+                      <span>Docker + PostgreSQL + API + Web</span>
+                    </div>
+                  </div>
+                  <div class="ui-mock-progress ui-mock-progress--green"><span></span></div>
+                  <div class="ui-mock-bar-foot">
+                    <span>Completado</span>
+                    <span class="ui-mock-link">Finalizar</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="qi-col">
             <div class="qi-step-marker">Paso 4</div>
             <div class="qi-card">
-              <p class="qi-title">Abre <strong>localhost:4200</strong> en PC o instala la PWA en tablet.</p>
+              <p class="qi-title">Abre <strong>localhost:81</strong> o copia el enlace LAN para la tablet.</p>
               <div class="qi-graphic" aria-hidden="true">
                 <div class="ui-mock-browser">
                   <div class="ui-mock-urlbar">
                     <span class="ui-mock-lock"></span>
-                    <span class="ui-mock-url-text">localhost:4200</span>
-                    <span class="ui-mock-pwa-btn" title="Instalar PWA">↓</span>
+                    <span class="ui-mock-url-text">http://localhost:81/</span>
+                    <span class="ui-mock-pwa-btn">↓</span>
                   </div>
                   <div class="ui-mock-browser-body">
                     <div class="ui-mock-mini-nav"></div>
@@ -669,121 +674,225 @@
         </div>
       </section>
 
-      <!-- BLOQUE 2: Guía detallada editorial con vistas anotadas con flechas rojas (estilo Support BlueStacks) -->
+      <!-- BLOQUE 2: Guía detallada paso a paso con capturas reales + reconstrucción UAC -->
       <article class="guide-article">
         <div class="guide-article-head">
           <h2>Guía detallada paso a paso</h2>
-          <p>Sigue cada instrucción con su referencia visual para dejar instalado el sistema sin contratiempos.</p>
+          <p>Cada paso corresponde a las pantallas exactas del instalador real <strong>GasStation Control v1.0.0</strong>.</p>
         </div>
 
         <div class="guide-note-box">
-          <strong>Antes de comenzar:</strong> asegúrate de tener <strong>Docker Desktop</strong> abierto en el computador
-          principal de la oficina y mostrando el estado <em>Engine running</em> en la parte inferior izquierda.
+          <strong>Requisito previo:</strong> ten instalado <strong>Docker Desktop</strong> en el PC principal de la oficina.
+          Si Docker está cerrado, el instalador lo detecta y lo inicia automáticamente durante el proceso.
         </div>
 
-        <!-- Paso editorial 1 -->
+        <!-- PASO 1: PERMISOS DE ADMINISTRADOR (UAC RECONSTRUIDO + ARQUITECTURA) -->
         <section class="guide-step">
-          <h3><span class="guide-step-index">1.</span> Descarga el instalador oficial en el computador principal</h3>
+          <h3><span class="guide-step-index">1.</span> Ejecuta el instalador y concede permisos de administrador (UAC)</h3>
           <p>
-            Haz clic en el botón naranja <strong>Descargar para Windows</strong> en la parte superior de esta página (o
-            entra a la sección de <em>Releases</em> en GitHub) para bajar el archivo <code>${escapeHtml(installerName)}</code>.
+            Haz doble clic sobre <code>${escapeHtml(installerName)}</code> en tu carpeta de <strong>Descargas</strong>.
+            Windows mostrará el cuadro de <strong>Control de cuentas de usuario (UAC)</strong> porque el instalador escribe
+            en carpetas del sistema y prepara el entorno de producción. Haz clic en <strong>Sí</strong> para continuar.
           </p>
 
-          <figure class="annotated-shot">
-            <div class="annotated-canvas annotated-canvas--dark">
-              <div class="mock-release-win">
-                <div class="mock-win-top">
-                  <span></span><span></span><span></span>
-                  <span class="mock-win-title">github.com/Jfernando014/GasStationManagment/releases</span>
-                </div>
-                <div class="mock-release-body">
-                  <div class="mock-release-info">
-                    <strong>EDS Bellavista · Release v1.0.0</strong>
-                    <span>Instalador completo para Windows 10 / 11 (64-bit)</span>
+          <!-- Reconstrucción digital nítida de Windows UAC + mapa arquitectónico -->
+          <div class="uac-arch-grid">
+            <div class="uac-desktop-stage" role="img" aria-label="Reconstrucción de la ventana de Control de cuentas de usuario de Windows para GasStationControlSetup.exe señalando el botón Sí">
+              <div class="uac-window">
+                <div class="uac-header">
+                  <div class="uac-header-top">
+                    <span>Control de cuentas de usuario</span>
+                    <span class="uac-close" aria-hidden="true">✕</span>
                   </div>
-                  <div class="mock-release-asset">
-                    <div class="red-focus-ring">
-                      <span class="mock-asset-name">${escapeHtml(installerName)}</span>
-                      <span class="mock-asset-size">2.5 MB</span>
-                    </div>
-                    <div class="red-arrow-callout red-arrow-callout--left" aria-hidden="true">
-                      <svg width="42" height="22" viewBox="0 0 42 22" fill="none">
-                        <path d="M40 11H6M6 11L15 3M6 11L15 19" stroke="#ef4444" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                      <span>Haz clic aquí</span>
-                    </div>
-                  </div>
+                  <p class="uac-question">¿Quieres permitir que esta aplicación de un editor desconocido haga cambios en el dispositivo?</p>
                 </div>
-              </div>
-            </div>
-            <figcaption>Descarga el archivo ejecutable en la carpeta <strong>Descargas</strong> del PC de oficina.</figcaption>
-          </figure>
-        </section>
+                <div class="uac-body">
+                  <div class="uac-app-name">${escapeHtml(installerName)}</div>
+                  <div class="uac-meta">
+                    <span>Editor: Desconocido</span>
+                    <span>Origen del archivo: Unidad de disco duro en este equipo</span>
+                  </div>
+                  <span class="uac-details-link">Mostrar más detalles</span>
 
-        <!-- Paso editorial 2 -->
-        <section class="guide-step">
-          <h3><span class="guide-step-index">2.</span> Ubica el instalador en Descargas y ejecútalo</h3>
-          <p>
-            Abre la carpeta <strong>Descargas</strong> en el Explorador de archivos de Windows y haz <strong>doble clic</strong>
-            sobre <code>${escapeHtml(installerName)}</code>. Si Windows SmartScreen muestra un aviso de seguridad por ser una
-            aplicación interna de la estación, selecciona <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>.
-          </p>
-
-          <figure class="annotated-shot">
-            <div class="annotated-canvas annotated-canvas--dark">
-              <div class="mock-explorer-win">
-                <div class="mock-win-top">
-                  <span></span><span></span><span></span>
-                  <span class="mock-win-title">Explorador de archivos — Descargas</span>
-                </div>
-                <div class="mock-explorer-grid">
-                  <div class="mock-explorer-sidebar">
-                    <span>Escritorio</span>
-                    <strong class="is-active">Descargas</strong>
-                    <span>Documentos</span>
-                  </div>
-                  <div class="mock-explorer-files">
-                    <div class="mock-file-row-hl">
-                      <div class="red-focus-ring mock-file-item">
-                        <span class="mock-orange-exe">EDS</span>
-                        <div>
-                          <strong>${escapeHtml(installerName)}</strong>
-                          <span>Aplicación · Instalador oficial WhiteCode</span>
-                        </div>
-                      </div>
-                      <div class="red-arrow-callout red-arrow-callout--left" aria-hidden="true">
-                        <svg width="42" height="22" viewBox="0 0 42 22" fill="none">
-                          <path d="M40 11H6M6 11L15 3M6 11L15 19" stroke="#ef4444" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <div class="uac-actions">
+                    <div class="uac-yes-wrap">
+                      <span class="uac-btn uac-btn--yes red-focus-ring">Sí</span>
+                      <div class="uac-red-callout" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                          <path d="M12 20V5M12 5L6 11M12 5L18 11" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                        <span>Doble clic</span>
+                        <span>Haz clic en «Sí»</span>
                       </div>
                     </div>
+                    <span class="uac-btn uac-btn--no">No</span>
                   </div>
                 </div>
               </div>
+              <span class="uac-lang-hint" aria-hidden="true">ESP</span>
             </div>
-            <figcaption>Ejecuta el instalador y sigue el asistente: <em>Siguiente → Instalar → Finalizar</em>.</figcaption>
-          </figure>
+
+            <div class="uac-arch-card">
+              <span class="card-eyebrow">Por qué pide permisos · Arquitectura del proyecto</span>
+              <h4>Qué configura el instalador en tu equipo</h4>
+              <ol class="uac-arch-list">
+                <li>
+                  <strong>Aplicación controladora</strong>
+                  <code>C:\Program Files\GasStationControl</code>
+                  <span>Instala el gestor de escritorio <em>GasStation Control</em> y el acceso directo para encender o apagar el servidor.</span>
+                </li>
+                <li>
+                  <strong>Datos persistentes y contenedores</strong>
+                  <code>C:\ProgramData\GasStationControl</code>
+                  <span>Despliega el stack completo en Docker: <strong>Frontend Angular PWA (:81)</strong>, <strong>Backend Spring Modulith (:8080)</strong> y <strong>PostgreSQL 16</strong>.</span>
+                </li>
+                <li>
+                  <strong>Conectividad en red local (LAN)</strong>
+                  <code>Firewall · Puertos 81 y 8080</code>
+                  <span>Prepara el servicio para que la tablet de pista y otros equipos de la estación accedan desde el mismo Wi-Fi.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
         </section>
 
-        <!-- Paso editorial 3 -->
+        <!-- PASO 2: CARPETA DE DESTINO Y CONFIRMACIÓN (CAPTURAS REALES) -->
         <section class="guide-step">
-          <h3><span class="guide-step-index">3.</span> Inicia el servidor y abre el sistema en Chrome o Edge</h3>
+          <h3><span class="guide-step-index">2.</span> Selecciona la carpeta de destino y pulsa «Instalar»</h3>
           <p>
-            Al finalizar, haz doble clic en el nuevo acceso directo <strong>EDS Bellavista</strong> del escritorio. La
-            primera vez descargará la base de datos PostgreSQL 16 y aplicará las 48 migraciones automáticamente (1 a 2 minutos).
-            Luego abre el navegador en:
+            Deja la ruta recomendada <code>C:\Program Files\GasStationControl</code> y haz clic en <strong>Siguiente</strong>.
+            En la pantalla de confirmación <em>Listo para Instalar</em>, verifica el destino y pulsa <strong>Instalar</strong>.
           </p>
-          <div class="copy-cmd-row">
-            <code>http://localhost:4200</code>
-            <button type="button" class="btn-copy-mini" data-copy="http://localhost:4200">Copiar URL</button>
+
+          <div class="installer-pair-grid">
+            <figure class="real-wizard-figure">
+              <button type="button" class="real-wizard-btn" data-open-lightbox
+                data-lightbox-src="assets/installer/01-carpeta-destino.png"
+                data-lightbox-caption="Paso 2A · Seleccione la Carpeta de Destino (C:\Program Files\GasStationControl) y pulse Siguiente."
+                aria-label="Ampliar captura de Carpeta de Destino">
+                <img src="assets/installer/01-carpeta-destino.png" alt="Instalador GasStation Control: Seleccione la Carpeta de Destino" loading="lazy">
+                <span class="wiz-focus-box wiz-focus-siguiente" aria-hidden="true"></span>
+                <span class="wiz-arrow-tag wiz-arrow-siguiente" aria-hidden="true">1. Siguiente →</span>
+              </button>
+              <figcaption><strong>2A.</strong> Carpeta por defecto (requiere 5,3 MB) → clic en <strong>Siguiente</strong>.</figcaption>
+            </figure>
+
+            <figure class="real-wizard-figure">
+              <button type="button" class="real-wizard-btn" data-open-lightbox
+                data-lightbox-src="assets/installer/02-listo-para-instalar.png"
+                data-lightbox-caption="Paso 2B · Confirmación Listo para Instalar y clic en el botón Instalar."
+                aria-label="Ampliar captura de Listo para Instalar">
+                <img src="assets/installer/02-listo-para-instalar.png" alt="Instalador GasStation Control: Listo para Instalar" loading="lazy">
+                <span class="wiz-focus-box wiz-focus-instalar" aria-hidden="true"></span>
+                <span class="wiz-arrow-tag wiz-arrow-instalar" aria-hidden="true">2. Instalar →</span>
+              </button>
+              <figcaption><strong>2B.</strong> Confirmación de destino → clic en <strong>Instalar</strong>.</figcaption>
+            </figure>
           </div>
+        </section>
+
+        <!-- PASO 3: CONSTRUCCIÓN AUTOMÁTICA DE DOCKER Y FINALIZACIÓN (CAPTURAS REALES) -->
+        <section class="guide-step">
+          <h3><span class="guide-step-index">3.</span> Espera la preparación automática de Docker y pulsa «Finalizar»</h3>
+          <p>
+            El instalador comprobará Docker (iniciándolo automáticamente si hace falta), clonará el proyecto y construirá
+            las imágenes de producción. Este paso tarda un par de minutos solo la primera vez. Al terminar, deja marcada la
+            casilla <strong>Ejecutar GasStation Control</strong> y pulsa <strong>Finalizar</strong>.
+          </p>
+
+          <div class="installer-pair-grid">
+            <figure class="real-wizard-figure">
+              <button type="button" class="real-wizard-btn" data-open-lightbox
+                data-lightbox-src="assets/installer/03-instalando.png"
+                data-lightbox-caption="Paso 3A · Instalando: comprobando Docker, clonando y construyendo las imágenes de producción."
+                aria-label="Ampliar captura de progreso Instalando">
+                <img src="assets/installer/03-instalando.png" alt="Instalador GasStation Control: Comprobando Docker y construyendo imágenes" loading="lazy">
+              </button>
+              <figcaption><strong>3A.</strong> Comprobación automática de Docker y construcción de imágenes.</figcaption>
+            </figure>
+
+            <figure class="real-wizard-figure">
+              <button type="button" class="real-wizard-btn" data-open-lightbox
+                data-lightbox-src="assets/installer/04-completando.png"
+                data-lightbox-caption="Paso 3B · Completando la instalación: marca Ejecutar GasStation Control y pulsa Finalizar."
+                aria-label="Ampliar captura de Completando la instalación">
+                <img src="assets/installer/04-completando.png" alt="Instalador GasStation Control: Completando la instalación" loading="lazy">
+                <span class="wiz-focus-box wiz-focus-finalizar" aria-hidden="true"></span>
+                <span class="wiz-arrow-tag wiz-arrow-finalizar" aria-hidden="true">Finalizar →</span>
+              </button>
+              <figcaption><strong>3B.</strong> Deja marcado <em>Ejecutar GasStation Control</em> y haz clic en <strong>Finalizar</strong>.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- PASO 4: PANEL DE CONTROL DE SERVICIOS + ACCESO LOCAL Y LAN (CAPTURAS REALES) -->
+        <section class="guide-step">
+          <h3><span class="guide-step-index">4.</span> Controla los servicios y abre el enlace local o de red (LAN)</h3>
+          <p>
+            Al abrirse <strong>GasStation Control - EDS Bellavista</strong>, verás el estado de los servicios de producción
+            y los dos enlaces directos: <strong>Acceso local</strong> (<code>http://localhost:81/</code>) para el PC de la
+            oficina y <strong>Acceso en red (LAN)</strong> con botón <strong>Copiar enlace</strong> para abrirlo desde la
+            tablet en el mismo Wi-Fi.
+          </p>
+
+          <div class="underline-tabs" role="tablist" aria-label="Estados del panel de control de servicios">
+            <button type="button" class="underline-tab ${isRunning ? 'is-active' : ''}" role="tab"
+              aria-selected="${isRunning ? 'true' : 'false'}" data-installer-tab="running">
+              Servicios en ejecución
+            </button>
+            <button type="button" class="underline-tab ${!isRunning ? 'is-active' : ''}" role="tab"
+              aria-selected="${!isRunning ? 'true' : 'false'}" data-installer-tab="stopped">
+              Servicios detenidos (cómo encender)
+            </button>
+          </div>
+
+          <figure class="real-wizard-figure real-wizard-figure--centered">
+            <button type="button" class="real-wizard-btn" data-open-lightbox
+              data-lightbox-src="${serviceImg}"
+              data-lightbox-caption="${escapeHtml(serviceCaption)}"
+              aria-label="Ampliar panel de control de GasStation Control">
+              <img src="${serviceImg}" alt="${escapeHtml(serviceCaption)}">
+              ${
+                isRunning
+                  ? `<span class="wiz-focus-box wiz-focus-localhost" aria-hidden="true"></span>
+                     <span class="wiz-arrow-tag wiz-arrow-localhost" aria-hidden="true">← Acceso en este PC</span>
+                     <span class="wiz-focus-box wiz-focus-lan" aria-hidden="true"></span>
+                     <span class="wiz-arrow-tag wiz-arrow-lan" aria-hidden="true">Copiar para tablet ↓</span>`
+                  : `<span class="wiz-focus-box wiz-focus-encender" aria-hidden="true"></span>
+                     <span class="wiz-arrow-tag wiz-arrow-encender" aria-hidden="true">← Clic para iniciar</span>`
+              }
+            </button>
+            <figcaption>${escapeHtml(serviceCaption)}</figcaption>
+          </figure>
+
+          <div class="copy-cmd-row" style="margin-top:1.15rem;">
+            <code>http://localhost:81/</code>
+            <button type="button" class="btn-copy-mini" data-copy="http://localhost:81/">Copiar URL local</button>
+          </div>
+
+          <section class="rules-panel" style="margin-top:1rem;">
+            <h4 class="rules-panel-title">Notas clave del servidor de producción</h4>
+            <ul class="rules-panel-list">
+              <li><strong>Firewall de Windows:</strong> habilita los puertos <code>81</code> (interfaz web) y <code>8080</code> (API) para permitir la conexión desde tablets o celulares en la misma red Wi-Fi.</li>
+              <li><strong>Segundo plano:</strong> los contenedores siguen ejecutándose normalmente aunque cierres la ventana de <em>GasStation Control</em>; solo se detienen si pulsas <strong>Apagar</strong>.</li>
+              <li><strong>Carpeta de datos:</strong> el despliegue y respaldos viven en <code>C:\ProgramData\GasStationControl</code> (puedes ajustarla desde <em>Cambiar carpeta...</em>).</li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- PASO 5: PRIMER ACCESO AL SISTEMA -->
+        <section class="guide-step">
+          <h3><span class="guide-step-index">5.</span> Inicia sesión e instala el acceso directo PWA</h3>
+          <p>
+            Al hacer clic en <code>http://localhost:81/</code> (o en el enlace LAN desde tu tablet), se abrirá la pantalla
+            de inicio de sesión oficial de <strong>EDS Bellavista</strong>. A continuación puedes instalarla como aplicación
+            de escritorio o móvil en un clic.
+          </p>
 
           <figure class="annotated-shot">
             <div class="annotated-real-wrap">
               <button type="button" class="annotated-real-btn" data-open-lightbox
                 data-lightbox-src="assets/screens/login.png"
-                data-lightbox-caption="Pantalla real de acceso de EDS Primax Bellavista en http://localhost:4200"
+                data-lightbox-caption="Pantalla real de acceso de EDS Primax Bellavista en http://localhost:81/"
                 aria-label="Ampliar pantalla de inicio de sesión">
                 <img src="assets/screens/login.png" alt="Pantalla oficial de acceso de EDS Bellavista">
                 <span class="real-callout-box" aria-hidden="true"></span>
@@ -795,29 +904,12 @@
                 </span>
               </button>
             </div>
-            <figcaption>Al cargar <code>localhost:4200</code> verás la pantalla de ingreso oficial de EDS Bellavista (clic para ampliar).</figcaption>
+            <figcaption>Pantalla de ingreso administrativo en <code>http://localhost:81/</code> (clic para ampliar).</figcaption>
           </figure>
-        </section>
-
-        <!-- Paso editorial 4 -->
-        <section class="guide-step">
-          <h3><span class="guide-step-index">4.</span> Conecta la tablet de pista en la misma red Wi-Fi (LAN)</h3>
-          <p>
-            Para tomar la medición de tanques directamente en pista desde una tablet o celular, consulta la dirección IPv4
-            del computador de oficina ejecutando este comando en Símbolo del sistema (CMD):
-          </p>
-          <div class="copy-cmd-row">
-            <code>ipconfig</code>
-            <button type="button" class="btn-copy-mini" data-copy="ipconfig">Copiar comando</button>
-          </div>
-          <p class="guide-sub-note">
-            Conecta la tablet al mismo Wi-Fi de la estación y entra desde Chrome o Safari a
-            <code>http://[IP-DEL-PC]:4200</code> (por ejemplo, <code>http://192.168.1.25:4200</code>).
-          </p>
 
           <div class="guide-next-cta">
             <a href="#pwa-acceso" class="portal-btn portal-btn-brand portal-btn-sm">
-              Siguiente: Instalar como App (PWA) y Primer Acceso →
+              Siguiente: Instalar como App (PWA) en cualquier navegador →
             </a>
           </div>
         </section>
@@ -826,8 +918,250 @@
   }
 
   /* ========================================================================
-     PWA Y PRIMER ACCESO
+     PWA Y PRIMER ACCESO — RECONSTRUCCIÓN MULTI-NAVEGADOR (CHROME, BRAVE, EDGE, ANDROID, SAFARI)
      ======================================================================== */
+
+  function renderPwaBrowserVisual(browserId) {
+    if (browserId === 'edge') {
+      return `
+        <div class="pwa-browser-grid pwa-browser-grid--two">
+          <div class="pwa-stage-card">
+            <div class="pwa-stage-label"><strong>1.</strong> Pulsa el ícono «Aplicación disponible» en la barra de Edge</div>
+            <div class="pwa-mock-window">
+              <div class="pwa-chrome-bar">
+                <span class="pwa-url-pill">http://localhost:81/</span>
+                <span class="pwa-bar-icon red-focus-ring" title="Aplicación disponible">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><line x1="17.5" y1="14" x2="17.5" y2="21"/><line x1="14" y1="17.5" x2="21" y2="17.5"/></svg>
+                </span>
+              </div>
+              <div class="pwa-backdrop">
+                <img src="assets/screens/panel-principal.png" alt="" aria-hidden="true">
+                <div class="pwa-dialog">
+                  <div class="pwa-dialog-title">¿Instalar EDS Bellavista?</div>
+                  <div class="pwa-dialog-app">
+                    <span class="pwa-orange-mark"></span>
+                    <div>
+                      <strong>EDS Bellavista - Gestión Operativa</strong>
+                      <span>localhost:81</span>
+                    </div>
+                  </div>
+                  <div class="pwa-dialog-btns">
+                    <span class="pwa-btn-primary red-focus-ring">Instalar</span>
+                    <span class="pwa-btn-ghost">Cancelar</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pwa-stage-card">
+            <div class="pwa-stage-label"><strong>2.</strong> Elige los accesos directos y haz clic en «Permitir»</div>
+            <div class="pwa-mock-window">
+              <div class="pwa-chrome-bar">
+                <span class="pwa-url-pill">EDS Bellavista — Aplicación instalada</span>
+              </div>
+              <div class="pwa-backdrop">
+                <img src="assets/screens/panel-principal.png" alt="" aria-hidden="true">
+                <div class="pwa-dialog">
+                  <div class="pwa-dialog-title">Aplicación instalada</div>
+                  <div class="pwa-check-list">
+                    <span class="pwa-check-line">✓ Anclar a la barra de tareas</span>
+                    <span class="pwa-check-line">✓ Anclar a Inicio</span>
+                    <span class="pwa-check-line">✓ Crear acceso directo en el escritorio</span>
+                  </div>
+                  <div class="pwa-dialog-btns">
+                    <span class="pwa-btn-primary red-focus-ring">Permitir</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (browserId === 'android') {
+      return `
+        <div class="pwa-browser-grid pwa-browser-grid--two">
+          <div class="pwa-stage-card">
+            <div class="pwa-stage-label"><strong>1.</strong> Abre el enlace LAN en Chrome/Brave y toca el menú <strong>⋮</strong></div>
+            <div class="pwa-phone-mock">
+              <div class="pwa-phone-bar">
+                <span class="pwa-url-pill">192.168.1.12:81</span>
+                <span class="pwa-bar-icon red-focus-ring">⋮</span>
+              </div>
+              <div class="pwa-phone-menu">
+                <span>Nueva pestaña</span>
+                <span>Compartir...</span>
+                <span class="pwa-menu-hl red-focus-ring">Instalar aplicación / Agregar a pantalla principal</span>
+                <span>Sitio para computadoras</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pwa-stage-card">
+            <div class="pwa-stage-label"><strong>2.</strong> Confirma en «Instalar» para abrirla como app en la tablet</div>
+            <div class="pwa-phone-mock">
+              <div class="pwa-phone-bar">
+                <span class="pwa-url-pill">192.168.1.12:81</span>
+              </div>
+              <div class="pwa-phone-dialog-wrap">
+                <div class="pwa-dialog pwa-dialog--compact">
+                  <div class="pwa-dialog-title">Instalar aplicación</div>
+                  <div class="pwa-dialog-app">
+                    <span class="pwa-orange-mark"></span>
+                    <div>
+                      <strong>EDS Bellavista</strong>
+                      <span>192.168.1.12:81</span>
+                    </div>
+                  </div>
+                  <div class="pwa-dialog-btns">
+                    <span class="pwa-btn-ghost">Cancelar</span>
+                    <span class="pwa-btn-primary red-focus-ring">Instalar</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (browserId === 'safari') {
+      return `
+        <div class="pwa-browser-grid pwa-browser-grid--two">
+          <div class="pwa-stage-card">
+            <div class="pwa-stage-label"><strong>1.</strong> Abre el enlace LAN en Safari y toca <strong>Compartir</strong></div>
+            <div class="pwa-phone-mock">
+              <div class="pwa-phone-bar">
+                <span class="pwa-url-pill">192.168.1.12:81</span>
+                <span class="pwa-bar-icon red-focus-ring" title="Compartir">↑</span>
+              </div>
+              <div class="pwa-phone-menu">
+                <span>Copiar enlace</span>
+                <span>Agregar a favoritos</span>
+                <span class="pwa-menu-hl red-focus-ring">+ Agregar a pantalla de inicio</span>
+                <span>Buscar en la página</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pwa-stage-card">
+            <div class="pwa-stage-label"><strong>2.</strong> Verifica el nombre y toca <strong>«Agregar»</strong> arriba a la derecha</div>
+            <div class="pwa-phone-mock">
+              <div class="pwa-phone-bar">
+                <span class="pwa-ios-cancel">Cancelar</span>
+                <span class="pwa-ios-title">Agregar a inicio</span>
+                <span class="pwa-ios-add red-focus-ring">Agregar</span>
+              </div>
+              <div class="pwa-phone-dialog-wrap">
+                <div class="pwa-dialog pwa-dialog--compact">
+                  <div class="pwa-dialog-app">
+                    <span class="pwa-orange-mark"></span>
+                    <div>
+                      <strong>EDS Bellavista</strong>
+                      <span>http://192.168.1.12:81/</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Default: Google Chrome / Brave (PC) — 3 pasos exactos reflejando las capturas enviadas
+    return `
+      <div class="pwa-browser-grid pwa-browser-grid--three">
+        <div class="pwa-stage-card">
+          <div class="pwa-stage-label"><strong>1.</strong> Haz clic en el ícono de instalar en la barra y pulsa <strong>Siguiente</strong></div>
+          <div class="pwa-mock-window">
+            <div class="pwa-chrome-bar">
+              <span class="pwa-url-pill">http://localhost:81/</span>
+              <span class="pwa-bar-icon red-focus-ring" title="Instalar EDS Bellavista">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polyline points="9 10 12 13 15 10"/><line x1="12" y1="7" x2="12" y2="13"/></svg>
+              </span>
+            </div>
+            <div class="pwa-backdrop">
+              <img src="assets/screens/panel-principal.png" alt="" aria-hidden="true">
+              <div class="pwa-dialog">
+                <div class="pwa-laptop-illu" aria-hidden="true"></div>
+                <div class="pwa-dialog-title">Instalar aplicación</div>
+                <p class="pwa-dialog-sub">Accede a este sitio en una ventana específica de tu ordenador.</p>
+                <div class="pwa-dialog-app">
+                  <span class="pwa-orange-mark"></span>
+                  <div>
+                    <strong>EDS Bellavista - Gestión Operativa</strong>
+                    <span>localhost:81</span>
+                  </div>
+                </div>
+                <div class="pwa-dialog-btns">
+                  <span class="pwa-btn-primary red-focus-ring">Siguiente</span>
+                  <span class="pwa-btn-ghost">Cancelar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pwa-stage-card">
+          <div class="pwa-stage-label"><strong>2.</strong> Marca el acceso directo en el escritorio y pulsa <strong>Instalar</strong></div>
+          <div class="pwa-mock-window">
+            <div class="pwa-chrome-bar">
+              <span class="pwa-url-pill">http://localhost:81/</span>
+            </div>
+            <div class="pwa-backdrop">
+              <img src="assets/screens/panel-principal.png" alt="" aria-hidden="true">
+              <div class="pwa-dialog">
+                <div class="pwa-dialog-title">Instalar aplicación</div>
+                <div class="pwa-dialog-app">
+                  <span class="pwa-orange-mark"></span>
+                  <div>
+                    <strong>Añadiendo al menú Inicio</strong>
+                    <span>EDS Bellavista - Gestión Operativa</span>
+                  </div>
+                </div>
+                <div class="pwa-check-list">
+                  <span class="pwa-check-line">✓ Añadir acceso directo en el escritorio</span>
+                </div>
+                <div class="pwa-dialog-btns">
+                  <span class="pwa-btn-primary red-focus-ring">Instalar</span>
+                  <span class="pwa-btn-ghost">Cancelar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pwa-stage-card">
+          <div class="pwa-stage-label"><strong>3.</strong> Confirmación lista: pulsa <strong>Abrir pestaña en la aplicación</strong></div>
+          <div class="pwa-mock-window">
+            <div class="pwa-chrome-bar">
+              <span class="pwa-url-pill">http://localhost:81/</span>
+            </div>
+            <div class="pwa-backdrop">
+              <img src="assets/screens/panel-principal.png" alt="" aria-hidden="true">
+              <div class="pwa-dialog">
+                <div class="pwa-dialog-title">Se ha instalado correctamente</div>
+                <div class="pwa-dialog-app">
+                  <span class="pwa-orange-mark"></span>
+                  <div>
+                    <strong>EDS Bellavista - Gestión Operativa</strong>
+                    <span>localhost:81</span>
+                  </div>
+                </div>
+                <div class="pwa-dialog-btns">
+                  <span class="pwa-btn-primary red-focus-ring">Abrir en la aplicación</span>
+                  <span class="pwa-btn-ghost">Cerrar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
 
   function renderPwaAccess(sec) {
     const pwaSectionForReel = {
@@ -835,40 +1169,71 @@
       duration: '45 seg',
       screens: [{ src: 'assets/screens/login.png' }],
       storyboard: [
-        'Abrir Chrome/Edge en http://localhost:4200 y señalar el ícono de instalar PWA en la barra.',
-        'Hacer clic en «Instalar» para abrir la app sin barra de navegador.',
-        'Ingresar usuario y contraseña en la pantalla dividida de EDS Bellavista.',
+        'Abrir Chrome, Brave o Edge en http://localhost:81/ y señalar el ícono de instalar PWA en la barra.',
+        'Hacer clic en «Siguiente», marcar «Añadir acceso directo en el escritorio» y pulsar «Instalar».',
+        'Abrir la ventana dedicada y entrar con usuario y contraseña de administrador.',
         'Mostrar el menú de perfil superior para cambiar la contraseña inicial.'
       ]
     };
 
+    const browsers = [
+      { id: 'chrome', label: 'Chrome / Brave (PC)' },
+      { id: 'edge', label: 'Microsoft Edge (PC)' },
+      { id: 'android', label: 'Android (Tablet / Móvil)' },
+      { id: 'safari', label: 'Safari (iPad / iPhone)' }
+    ];
+
     return `
       ${renderSectionHeader(sec)}
+
+      <!-- Guía visual reconstruida para TODOS los navegadores -->
+      <section class="p-card pwa-guide-panel" style="margin-bottom:1.5rem;">
+        <div class="pwa-guide-head">
+          <span class="card-eyebrow">Guía visual por navegador · PC y Tablet</span>
+          <h3 class="p-card-title" style="margin-bottom:0.3rem;">Cómo instalar EDS Bellavista como aplicación (PWA)</h3>
+          <p class="card-body-copy">
+            Elige el navegador que usas en la oficina o en la tablet de pista para ver los pasos exactos y dónde hacer clic.
+          </p>
+        </div>
+
+        <div class="underline-tabs" role="tablist" aria-label="Elegir navegador para instalar la aplicación PWA">
+          ${browsers
+            .map(
+              b => `
+              <button type="button" class="underline-tab ${pwaBrowserTab === b.id ? 'is-active' : ''}"
+                role="tab" aria-selected="${pwaBrowserTab === b.id ? 'true' : 'false'}"
+                data-pwa-browser="${b.id}">${escapeHtml(b.label)}</button>`
+            )
+            .join('')}
+        </div>
+
+        ${renderPwaBrowserVisual(pwaBrowserTab)}
+      </section>
 
       <div class="module-layout">
         <div class="module-col-left">
           <section class="p-card">
-            <h3 class="p-card-title">Paso a paso · Instalar como App (PWA)</h3>
+            <h3 class="p-card-title">Primer ingreso y seguridad administrativa</h3>
             <ol class="logic-steps">
               <li class="logic-step-item">
                 <span class="logic-step-badge">1</span>
                 <div class="logic-step-text">
-                  <strong>Abre la aplicación en Google Chrome o Microsoft Edge</strong>
-                  <span>En el computador entra a <code>http://localhost:4200</code>; en la tablet usa la IP local del PC de oficina.</span>
+                  <strong>Abre la URL del servidor de producción</strong>
+                  <span>En el computador principal entra a <code>http://localhost:81/</code>; en la tablet usa el enlace LAN copiado desde <em>GasStation Control</em> (ej. <code>http://192.168.1.12:81/</code>).</span>
                 </div>
               </li>
               <li class="logic-step-item">
                 <span class="logic-step-badge">2</span>
                 <div class="logic-step-text">
-                  <strong>Pulsa el ícono «Instalar EDS Bellavista»</strong>
-                  <span>En PC aparece en el extremo derecho de la barra de direcciones. En tablet Android/iPad usa <em>Agregar a pantalla de inicio</em>.</span>
+                  <strong>Instala la app en tu escritorio o pantalla de inicio</strong>
+                  <span>Una vez instalada, EDS Bellavista abre en su propia ventana limpia sin barras del navegador y queda anclada al escritorio.</span>
                 </div>
               </li>
               <li class="logic-step-item">
                 <span class="logic-step-badge">3</span>
                 <div class="logic-step-text">
                   <strong>Inicia sesión con tus credenciales de administrador</strong>
-                  <span>Digita tu usuario y contraseña. La sesión usa token JWT con bloqueo temporal tras múltiples intentos fallidos.</span>
+                  <span>Digita tu usuario y contraseña. La sesión utiliza token JWT y cuenta con bloqueo temporal automático tras varios intentos fallidos.</span>
                 </div>
               </li>
               <li class="logic-step-item">
@@ -885,7 +1250,7 @@
             <h4 class="rules-panel-title">Buenas prácticas de seguridad</h4>
             <ul class="rules-panel-list">
               <li>Si ocurre un bloqueo temporal por intentos fallidos, el enlace <strong>soporte técnico operativo</strong> debajo del botón de ingreso muestra los canales directos de WhiteCode.</li>
-              <li>Desde el ícono superior de la pantalla de login puedes alternar entre la vista institucional dividida y la vista simplificada para tablet.</li>
+              <li>Recuerda habilitar los puertos <code>81</code> y <code>8080</code> en el Firewall de Windows del PC principal para que las tablets en el Wi-Fi puedan instalar y abrir la PWA.</li>
             </ul>
           </section>
 
@@ -893,7 +1258,7 @@
             {
               src: 'assets/screens/login.png',
               label: 'Pantalla de acceso',
-              caption: 'Inicio de sesión institucional de EDS Bellavista con acceso directo a soporte técnico operativo.'
+              caption: 'Inicio de sesión institucional de EDS Bellavista en producción con acceso directo a soporte técnico operativo.'
             }
           ])}
         </div>
@@ -1403,6 +1768,20 @@
       const filterBtn = target.closest('[data-gallery-filter]');
       if (filterBtn) {
         galleryFilter = filterBtn.getAttribute('data-gallery-filter') || 'all';
+        renderCurrentSection(true);
+        return;
+      }
+
+      const instTabBtn = target.closest('[data-installer-tab]');
+      if (instTabBtn) {
+        installerServiceTab = instTabBtn.getAttribute('data-installer-tab') || 'running';
+        renderCurrentSection(true);
+        return;
+      }
+
+      const pwaBrowserBtn = target.closest('[data-pwa-browser]');
+      if (pwaBrowserBtn) {
+        pwaBrowserTab = pwaBrowserBtn.getAttribute('data-pwa-browser') || 'chrome';
         renderCurrentSection(true);
         return;
       }

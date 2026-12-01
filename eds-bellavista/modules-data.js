@@ -186,7 +186,7 @@ window.EDS_CHECKLIST_ITEMS = [
   {
     id: 'chk-install',
     title: '1. Instalación y acceso en red local',
-    detail: 'Ejecutar GasStationControlSetup.exe en el PC de oficina, abrir http://localhost:4200 y validar acceso desde la tablet por IP LAN.'
+    detail: 'Ejecutar GasStationControlSetup.exe en el PC de oficina, abrir http://localhost:81/ y validar acceso desde la tablet usando el enlace LAN del panel de servicios.'
   },
   {
     id: 'chk-pwa',
