@@ -89,9 +89,18 @@ const teamMembers = [
     email: 'jfportilla@unicauca.edu.co',
     github: 'https://github.com/Jfernando014',
     portfolio: 'https://bootstrapportfolio-sable.vercel.app/',
-    bio: 'Estudiante de 8.° semestre de Ingeniería de Sistemas orientado a la excelencia técnica y coordinación de equipos. Perfil altamente ordenado en código limpio, toma de decisiones y automatización de procesos integrales. Fuerte enfoque en Frontend y bases sólidas en Backend, bases de datos y microservicios.',
-    projects: 'PiedraAzul (Ganador del curso), ComandasApp (Sector gastronómico), Malla Universitaria (Pensum Unicauca), Tienda E-commerce',
-    skills: ['TypeScript', 'React', 'Vite', 'Angular', 'Clean Code', 'Microservicios', 'Docker', 'Figma'],
+    bio: 'Estudiante de 8.° semestre de Ingeniería de Sistemas orientado a la excelencia técnica, arquitectura limpia y liderazgo de equipos. Destaca por su rigor en código limpio, automatización de pruebas y entregas en producción, abarcando diseño de interfaces modernas, backend modular, bases de datos y despliegue con Docker.',
+    projects: 'EDS Primax Bellavista (Plataforma Operativa PWA), PiedraAzul (Ganador del curso), ComandasApp (Sector gastronómico), Malla Universitaria (Pensum Unicauca)',
+    skills: [
+      'TypeScript',
+      'Angular & React',
+      'Java & Spring Boot',
+      'PostgreSQL',
+      'Clean Architecture',
+      'Docker & CI/CD',
+      'Testing & QA (E2E)',
+      'UI/UX & Figma'
+    ],
     image: 'assets/images/member_juan_fernando.jpg'
   },
   {
@@ -194,7 +203,12 @@ function initTeamShowcase() {
       memberBio.textContent = member.bio;
       
       if (memberEmail) {
-        memberEmail.textContent = member.email;
+        const emailSpan = memberEmail.querySelector('span');
+        if (emailSpan) {
+          emailSpan.textContent = member.email;
+        } else {
+          memberEmail.textContent = member.email;
+        }
         memberEmail.href = `mailto:${member.email}`;
       }
       
@@ -207,7 +221,7 @@ function initTeamShowcase() {
       }
 
       if (memberCounter) {
-        memberCounter.textContent = `${index + 1} / ${teamMembers.length}`;
+        memberCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(teamMembers.length).padStart(2, '0')}`;
       }
 
       // Renderizar tags de skills
