@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDS Primax Bellavista — Portal del Proyecto y Capacitación | WhiteCode</title>
+  <meta name="description"
+    content="Documentación interactiva, guía de instalación paso a paso y centro de capacitación con cápsulas tipo Reels de la plataforma EDS Primax Bellavista desarrollada por WhiteCode (Universidad del Cauca).">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="portal.css">
+</head>
+
+<body>
+  <!-- ========================================================================
+       BARRA SUPERIOR TRANSLÚCIDA
+       ======================================================================== -->
+  <header class="portal-topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn mobile-drawer-toggle" id="btn-toggle-sidebar"
+        aria-label="Abrir menú de navegación" aria-controls="portal-sidebar" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <a href="../index.html" class="topbar-back" aria-label="Volver a la página principal de WhiteCode">
+        <img src="../assets/images/whitecode_official_transparent.png" alt="Logo WhiteCode" class="topbar-logo">
+      </a>
+
+      <span class="topbar-sep" aria-hidden="true">/</span>
+
+      <div class="topbar-crumb">
+        <span class="topbar-project-name">EDS Bellavista</span>
+        <span class="topbar-version-pill" id="topbar-version">v1.0.0</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <a href="#galeria-reels" class="portal-btn portal-btn-ghost portal-btn-sm topbar-hide-sm">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span>Reels</span>
+      </a>
+      <a href="#instalacion" class="portal-btn portal-btn-secondary portal-btn-sm">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Instalar</span>
+      </a>
+      <a href="https://github.com/Jfernando014/GasStationManagment" target="_blank" rel="noopener noreferrer"
+        class="portal-btn portal-btn-primary portal-btn-sm topbar-hide-xs" id="topbar-repo-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path
+            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+          </path>
+        </svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Scrim para drawer móvil/tablet -->
+  <div class="sidebar-scrim" id="sidebar-scrim" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       SHELL PRINCIPAL: ASIDE FIJO + ESCENARIO DE CONTENIDO
+       ======================================================================== -->
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar" aria-label="Navegación del proyecto y capacitación">
+      <div class="sidebar-top">
+        <div class="sidebar-search-wrap">
+          <svg class="sidebar-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="sidebar-search" class="sidebar-search-input"
+            placeholder="Buscar módulo, paso o tema..." aria-label="Buscar sección en el menú lateral">
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <!-- Generado dinámicamente desde modules-data.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-progress-card">
+          <div class="sidebar-progress-head">
+            <span>Progreso de capacitación</span>
+            <strong id="sidebar-progress-label">0%</strong>
+          </div>
+          <div class="sidebar-progress-track" aria-hidden="true">
+            <div class="sidebar-progress-fill" id="sidebar-progress-fill"></div>
+          </div>
+        </div>
+        <a href="../index.html" class="sidebar-back-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Volver a WhiteCode</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="portal-main" id="portal-main" tabindex="-1">
+      <div class="portal-stage" id="portal-stage">
+        <!-- Renderizado dinámicamente según la sección seleccionada -->
+      </div>
+
+      <nav class="stage-pager" id="stage-pager" aria-label="Navegación secuencial entre secciones">
+        <!-- Botones Anterior / Siguiente generados por portal.js -->
+      </nav>
+
+      <footer class="portal-mini-footer">
+        <span>© 2026 WhiteCode · Universidad del Cauca — FIET · Proyecto I</span>
+        <span>EDS Primax Bellavista · Popayán, Cauca</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       LIGHTBOX PARA AMPLIAR CAPTURAS REALES
+       ======================================================================== -->
+  <div class="lightbox-scrim" id="screen-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption"
+    hidden>
+    <div class="lightbox-card">
+      <div class="lightbox-header">
+        <span id="lightbox-caption" class="lightbox-caption"></span>
+        <button type="button" class="icon-btn lightbox-close" id="btn-close-lightbox" aria-label="Cerrar vista ampliada">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL RÁPIDO PARA EL EQUIPO: CÓMO VINCULAR UN VIDEO REEL / TIKTOK
+       ======================================================================== -->
+  <div class="lightbox-scrim" id="reel-help-modal" role="dialog" aria-modal="true" aria-labelledby="reel-help-title"
+    hidden>
+    <div class="help-modal-card">
+      <div class="lightbox-header">
+        <strong id="reel-help-title">Cómo vincular el video Reel de este módulo</strong>
+        <button type="button" class="icon-btn lightbox-close" id="btn-close-reel-help" aria-label="Cerrar instrucciones">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="help-modal-body">
+        <p>
+          Cada módulo está conectado a una única clave en <code>eds-bellavista/modules-data.js</code>. Solo pega el
+          enlace de <strong>YouTube Shorts</strong>, <strong>Google Drive</strong>, <strong>TikTok</strong> o un archivo
+          <strong>.mp4</strong> en <code>EDS_REEL_VIDEOS</code> y el reproductor 9:16 se activa automáticamente:
+        </p>
+        <pre class="code-snippet"><code id="reel-help-snippet"></code></pre>
+        <p class="help-modal-tip">
+          Consejo para el equipo WhiteCode: graba en vertical <strong>1080×1920 (9:16)</strong> o pantalla enfocada de
+          <strong>45 a 60 segundos</strong> siguiendo el guion sugerido en la tarjeta.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de copia -->
+  <div class="portal-toast" id="portal-toast" role="status" aria-live="polite"></div>
+
+  <script src="modules-data.js"></script>
+  <script src="portal.js"></script>
+</body>
+
+</html>
