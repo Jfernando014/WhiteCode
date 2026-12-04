@@ -18,25 +18,29 @@ window.EDS_SITE_CONFIG = {
 };
 
 /**
- * MAPA CENTRALIZADO DE REELS / TIKTOKS DE CAPACITACIÓN (9:16)
- * Pega el enlace entre comillas para activar automáticamente el reproductor de ese módulo.
+ * MAPA CENTRALIZADO DE VIDEOS DE CAPACITACIÓN
+ * Pega el enlace (o la ruta local) entre comillas para activar automáticamente el reproductor de ese módulo.
  * Ejemplos válidos:
  *   - 'https://www.youtube.com/shorts/XXXXXXXXXXX'
  *   - 'https://drive.google.com/file/d/FILE_ID/view'
- *   - 'assets/videos/paso-1-personal.mp4'
+ *   - 'assets/videos/paso-1.mp4'
+ *
+ * Formato: el marco de la cápsula es vertical (9:16), pero los .mp4 horizontales
+ * (grabaciones de pantalla) se muestran completos con bandas arriba y abajo.
+ * No es necesario recortarlos ni regrabarlos en vertical.
  */
 window.EDS_REEL_VIDEOS = {
   'pwa-acceso': '',
-  'panel-principal': '',
-  'paso-1': '',
-  'paso-2': '',
-  'paso-3': '',
-  'paso-4': '',
-  'paso-5': '',
-  'paso-6': '',
-  'personal-turnos': '',
-  'resultados-incentivos': '',
-  'configuracion-respaldos': ''
+  'panel-principal': 'assets/videos/panel-principal.mp4',
+  'paso-1': 'assets/videos/paso-1.mp4',
+  'paso-2': 'assets/videos/paso-2.mp4',
+  'paso-3': 'assets/videos/paso-3.mp4',
+  'paso-4': 'assets/videos/paso-4.mp4',
+  'paso-5': 'assets/videos/paso-5.mp4',
+  'paso-6': 'assets/videos/paso-6.mp4',
+  'personal-turnos': 'assets/videos/personal-turnos.mp4',
+  'resultados-incentivos': 'assets/videos/resultados-incentivos.mp4',
+  'configuracion-respaldos': 'assets/videos/config.mp4'
 };
 
 window.EDS_PORTAL_GROUPS = [

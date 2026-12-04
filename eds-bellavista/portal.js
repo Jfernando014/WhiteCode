@@ -158,17 +158,21 @@
      RESOLUTOR DE VIDEO 9:16 (MP4, YOUTUBE SHORTS, DRIVE, TIKTOK O STORYBOARD)
      ======================================================================== */
 
-  function resolveEmbedHtml(rawUrl, title) {
+  function resolveEmbedHtml(rawUrl, title, autoplay = false) {
     const url = (rawUrl || '').trim();
     if (!url) return null;
 
     if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
-      return `<video class="reel-video-el" src="${escapeHtml(url)}" controls playsinline preload="metadata"></video>`;
+      return `<video class="reel-video-el" src="${escapeHtml(url)}" controls playsinline preload="metadata"${
+        autoplay ? ' autoplay' : ''
+      }></video>`;
     }
 
     const ytMatch = url.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
     if (ytMatch) {
-      const embedUrl = `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?rel=0&modestbranding=1`;
+      const embedUrl = `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?rel=0&modestbranding=1&playsinline=1${
+        autoplay ? '&autoplay=1' : ''
+      }`;
       return `<iframe class="reel-iframe" src="${embedUrl}" title="Reel ${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     }
 
@@ -200,6 +204,7 @@
 
   function renderReelCard(section) {
     const rawUrl = REELS[section.id] || '';
+    const isLocalVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(rawUrl.trim());
     const embed = resolveEmbedHtml(rawUrl, section.shortTitle);
     const posterSrc = section.screens && section.screens[0] ? section.screens[0].src : 'assets/screens/panel-principal.png';
     const isDone = completedModules.has(section.id);
@@ -239,11 +244,21 @@
         </div>
       `;
 
+    const playOverlay = embed
+      ? `<button type="button" class="reel-play-overlay" data-open-reel-modal="${section.id}"
+           aria-label="Reproducir ${escapeHtml(section.shortTitle)} en pantalla completa">
+           <span class="reel-play-overlay-icon" aria-hidden="true">
+             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+           </span>
+           <span class="reel-play-overlay-text">Reproducir en grande</span>
+         </button>`
+      : '';
+
     return `
       <div class="reel-frame">
-        <div class="reel-viewport">${viewportContent}</div>
+        <div class="reel-viewport">${viewportContent}${playOverlay}</div>
         <div class="reel-meta-footer">
-          <span>${embed ? 'Video conectado · 9:16' : 'Video de capacitación · 9:16'}</span>
+          <span>${embed ? (isLocalVideo ? 'Video conectado · clic para ampliar' : 'Video conectado · 9:16') : 'Video de capacitación · 9:16'}</span>
           ${
             section.type === 'module'
               ? `<button type="button" class="reel-mark-btn ${isDone ? 'is-done' : ''}" data-toggle-done="${section.id}">
@@ -1582,6 +1597,7 @@
   function navigateTo(sectionId, updateHash = true) {
     const target = SECTIONS[sectionId] ? sectionId : 'resumen';
     currentSectionId = target;
+    closeReelModal();
     if (updateHash && window.location.hash !== `#${target}`) {
       window.history.pushState(null, '', `#${target}`);
     }
@@ -1628,6 +1644,53 @@
       modal.hidden = true;
       document.body.style.overflow = '';
     }
+  }
+
+  let lastReelFocus = null;
+
+  function openReelModal(sectionId) {
+    const modal = document.getElementById('reel-modal');
+    const stage = document.getElementById('reel-modal-stage');
+    const titleEl = document.getElementById('reel-modal-title');
+    const section = SECTIONS[sectionId];
+    const rawUrl = (REELS[sectionId] || '').trim();
+    if (!modal || !stage || !section || !rawUrl) return;
+
+    const player = resolveEmbedHtml(rawUrl, section.shortTitle, true);
+    if (!player) return;
+
+    lastReelFocus = document.activeElement;
+    stage.innerHTML = player;
+
+    const video = stage.querySelector('video');
+    if (video) {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+    }
+
+    if (titleEl) titleEl.textContent = section.title || section.shortTitle || 'Capacitación';
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const closeBtn = document.getElementById('btn-close-reel-modal');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeReelModal() {
+    const modal = document.getElementById('reel-modal');
+    const stage = document.getElementById('reel-modal-stage');
+    if (!modal || modal.hidden) return;
+    if (stage) {
+      stage.querySelectorAll('video').forEach(video => {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      });
+      stage.innerHTML = '';
+    }
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastReelFocus && typeof lastReelFocus.focus === 'function') lastReelFocus.focus();
+    lastReelFocus = null;
   }
 
   function toggleMobileDrawer(forceOpen) {
@@ -1686,10 +1749,31 @@
     if (closeHelpBtn) closeHelpBtn.addEventListener('click', closeReelHelp);
     if (helpScrim) helpScrim.addEventListener('click', e => { if (e.target === helpScrim) closeReelHelp(); });
 
+    const closeReelModalBtn = document.getElementById('btn-close-reel-modal');
+    const reelModalScrim = document.getElementById('reel-modal');
+    if (closeReelModalBtn) closeReelModalBtn.addEventListener('click', closeReelModal);
+    if (reelModalScrim) reelModalScrim.addEventListener('click', e => { if (e.target === reelModalScrim) closeReelModal(); });
+
+    document.addEventListener('loadedmetadata', e => {
+      const video = e.target;
+      if (!(video instanceof HTMLVideoElement) || !video.classList.contains('reel-video-el')) return;
+      if (!video.videoWidth || !video.videoHeight) return;
+      const viewport = video.closest('.reel-viewport');
+      if (!viewport) return;
+      const horizontal = video.videoWidth / video.videoHeight > 1.05;
+      viewport.classList.toggle('is-horizontal', horizontal);
+      if (horizontal) {
+        viewport.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+      } else {
+        viewport.style.aspectRatio = '';
+      }
+    }, true);
+
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeLightbox();
         closeReelHelp();
+        closeReelModal();
         closeMobileDrawer();
       }
     });
@@ -1745,6 +1829,13 @@
       const helpBtn = target.closest('[data-open-reel-help]');
       if (helpBtn) {
         openReelHelp(helpBtn.getAttribute('data-open-reel-help') || '');
+        return;
+      }
+
+      const reelModalBtn = target.closest('[data-open-reel-modal]');
+      if (reelModalBtn) {
+        e.preventDefault();
+        openReelModal(reelModalBtn.getAttribute('data-open-reel-modal') || '');
         return;
       }
 
