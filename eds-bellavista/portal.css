@@ -2336,14 +2336,18 @@ code {
 }
 
 /* ==========================================================================
-   MÓDULOS DE CAPACITACIÓN (2 COLUMNAS: LÓGICA + REEL 9:16)
+   MÓDULOS DE CAPACITACIÓN (2 COLUMNAS: LÓGICA + CÁPSULA DE VIDEO 16:9)
    ========================================================================== */
 
 .module-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 316px;
+  grid-template-columns: minmax(0, 1fr) 356px;
   gap: 1.65rem;
   align-items: start;
+}
+
+.module-layout--single {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .module-col-left {
@@ -2536,12 +2540,12 @@ code {
 }
 
 /* ==========================================================================
-   REPRODUCTOR VERTICAL 9:16 (REEL / TIKTOK) — SIN PILLS FLOTANTES
+   REPRODUCTOR PANORÁMICO 16:9 (CÁPSULAS DE CAPACITACIÓN) — SIN PILLS FLOTANTES
    ========================================================================== */
 
 .reel-frame {
   background: var(--navy-950);
-  border-radius: 24px;
+  border-radius: 20px;
   padding: 10px;
   box-shadow: var(--shadow-xl);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -2550,15 +2554,15 @@ code {
 .reel-viewport {
   position: relative;
   width: 100%;
-  aspect-ratio: 9 / 16;
-  border-radius: 17px;
+  aspect-ratio: 16 / 9;
+  border-radius: 13px;
   overflow: hidden;
   background: #0d1729;
 }
 
-/* Cuando el .mp4 local es horizontal, el marco adopta su proporción real. */
-.reel-viewport.is-horizontal {
-  aspect-ratio: 16 / 9;
+/* Respaldo en caso de vincular una grabación vertical en el futuro. */
+.reel-viewport.is-vertical {
+  aspect-ratio: 9 / 16;
 }
 
 .reel-viewport .reel-iframe,
@@ -2570,14 +2574,12 @@ code {
   border: 0;
 }
 
-/* Los reels verticales (YouTube/TikTok/Drive) llenan el marco 9:16. */
 .reel-iframe {
   border: 0;
   object-fit: cover;
 }
 
-/* Los .mp4 locales pueden ser horizontales (grabación de pantalla):
-   se muestran completos con bandas, sin recortar contenido. */
+/* Las grabaciones .mp4 locales se muestran completas sin recortar interfaz ni cifras. */
 .reel-video-el {
   border: 0;
   object-fit: contain;
@@ -2970,7 +2972,7 @@ code {
 }
 
 /* ==========================================================================
-   GALERÍA DE REELS (TABS SUBRAYADAS + TARJETAS LIMPIAS)
+   VIDEOTECA DE CÁPSULAS (TABS SUBRAYADAS + TARJETAS PANORÁMICAS 16:9)
    ========================================================================== */
 
 .underline-tabs {
@@ -3004,8 +3006,8 @@ code {
 
 .reels-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(226px, 1fr));
-  gap: 1.15rem;
+  grid-template-columns: repeat(auto-fill, minmax(276px, 1fr));
+  gap: 1.2rem;
 }
 
 .reel-gallery-card {
@@ -3027,14 +3029,30 @@ code {
 
 .reel-gallery-thumb {
   position: relative;
-  aspect-ratio: 9 / 12;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
   background: var(--navy-950);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 0.9rem;
+  padding: 0.85rem 0.95rem;
   color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reel-gallery-thumb:hover .reel-play-ring,
+.reel-gallery-thumb:focus-visible .reel-play-ring {
+  transform: scale(1.08);
+}
+
+.reel-gallery-thumb .reel-play-ring {
+  width: 48px;
+  height: 48px;
+  margin: auto;
+  transition: transform 180ms ease;
 }
 
 .reel-gallery-thumb img {
@@ -3043,29 +3061,41 @@ code {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.34;
+  opacity: 0.44;
+  transition: transform 280ms var(--ease-fluid), opacity 200ms ease;
+}
+
+.reel-gallery-thumb:hover img {
+  transform: scale(1.03);
+  opacity: 0.56;
 }
 
 .reel-gallery-thumb::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 21, 40, 0.5) 0%, rgba(11, 21, 40, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(11, 21, 40, 0.64) 0%, rgba(11, 21, 40, 0.36) 46%, rgba(11, 21, 40, 0.88) 100%);
 }
 
 .reel-gallery-thumb > * {
   position: relative;
   z-index: 1;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
 .reel-gallery-cat {
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.86);
   font-weight: 600;
 }
 
 .reel-gallery-info {
+  display: block;
   padding: 0.95rem 1.05rem;
+}
+
+.reel-gallery-info:hover h3 {
+  color: var(--brand-orange-deep);
 }
 
 .reel-gallery-info h3 {
@@ -3372,9 +3402,10 @@ code {
 
 .reel-modal-stage iframe {
   display: block;
-  height: min(78vh, 820px, calc((100vw - 4.5rem) * 16 / 9));
-  width: auto;
-  aspect-ratio: 9 / 16;
+  width: min(88vw, 1080px);
+  height: auto;
+  max-height: min(78vh, 720px);
+  aspect-ratio: 16 / 9;
   border: 0;
   border-radius: 16px;
   background: #000000;
@@ -3397,7 +3428,8 @@ code {
   }
 
   .reel-modal-stage iframe {
-    height: min(68vh, calc((100vw - 2rem) * 16 / 9));
+    width: calc(100vw - 2rem);
+    max-height: 68vh;
   }
 }
 
@@ -3511,7 +3543,7 @@ code {
 
   .module-col-right {
     position: static;
-    max-width: 340px;
+    max-width: 560px;
     margin: 0 auto;
     width: 100%;
   }

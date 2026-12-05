@@ -3,7 +3,7 @@
  * - Navegación por menú aside corporativo + URL hash (#instalacion, #paso-2, etc.)
  * - Búsqueda instantánea en el sidebar
  * - Guía visual de instalación (tira horizontal 4 pasos + guía anotada con flechas)
- * - Reproductor vertical 9:16 estilo Reel/TikTok (MP4, YouTube Shorts, Drive, TikTok o Storyboard)
+ * - Reproductor panorámico 16:9 con modal ampliado (MP4 local, YouTube o Google Drive)
  * - Visor multi-captura con Lightbox ampliable y cierre con ESC
  * - Checklist de capacitación y progreso persistidos en localStorage
  */
@@ -155,15 +155,20 @@
   }
 
   /* ========================================================================
-     RESOLUTOR DE VIDEO 9:16 (MP4, YOUTUBE SHORTS, DRIVE, TIKTOK O STORYBOARD)
+     RESOLUTOR DE VIDEO (MP4 LOCAL, YOUTUBE, DRIVE O STORYBOARD)
      ======================================================================== */
 
-  function resolveEmbedHtml(rawUrl, title, autoplay = false) {
+  function resolveEmbedHtml(rawUrl, title, options = {}) {
+    const { autoplay = false, controls = true, poster = '' } =
+      typeof options === 'boolean' ? { autoplay: options } : options;
     const url = (rawUrl || '').trim();
     if (!url) return null;
 
     if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
-      return `<video class="reel-video-el" src="${escapeHtml(url)}" controls playsinline preload="metadata"${
+      const posterAttr = poster ? ` poster="${escapeHtml(poster)}"` : '';
+      const controlsAttr = controls ? ' controls' : ' muted';
+      const preloadVal = autoplay ? 'auto' : 'metadata';
+      return `<video class="reel-video-el" src="${escapeHtml(url)}"${posterAttr}${controlsAttr} playsinline preload="${preloadVal}"${
         autoplay ? ' autoplay' : ''
       }></video>`;
     }
@@ -173,19 +178,19 @@
       const embedUrl = `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?rel=0&modestbranding=1&playsinline=1${
         autoplay ? '&autoplay=1' : ''
       }`;
-      return `<iframe class="reel-iframe" src="${embedUrl}" title="Reel ${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      return `<iframe class="reel-iframe" src="${embedUrl}" title="Video ${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     }
 
     const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
     if (driveMatch) {
       const embedUrl = `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
-      return `<iframe class="reel-iframe" src="${embedUrl}" title="Reel ${escapeHtml(title)}" allow="autoplay" allowfullscreen></iframe>`;
+      return `<iframe class="reel-iframe" src="${embedUrl}" title="Video ${escapeHtml(title)}" allow="autoplay" allowfullscreen></iframe>`;
     }
 
     const tiktokMatch = url.match(/tiktok\.com\/.*\/video\/(\d+)/);
     if (tiktokMatch) {
       const embedUrl = `https://www.tiktok.com/embed/v2/${tiktokMatch[1]}`;
-      return `<iframe class="reel-iframe" src="${embedUrl}" title="TikTok ${escapeHtml(title)}" allowfullscreen></iframe>`;
+      return `<iframe class="reel-iframe" src="${embedUrl}" title="Video ${escapeHtml(title)}" allowfullscreen></iframe>`;
     }
 
     return `
@@ -195,8 +200,8 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           </div>
           <h4>Video de capacitación listo</h4>
-          <p style="margin-bottom:1rem;">Abre la cápsula vertical en una pestaña dedicada.</p>
-          <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="portal-btn portal-btn-brand portal-btn-sm">Ver Reel ahora</a>
+          <p style="margin-bottom:1rem;">Abre la cápsula en una pestaña dedicada.</p>
+          <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="portal-btn portal-btn-brand portal-btn-sm">Ver video ahora</a>
         </div>
       </div>
     `;
@@ -204,10 +209,14 @@
 
   function renderReelCard(section) {
     const rawUrl = REELS[section.id] || '';
-    const isLocalVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(rawUrl.trim());
-    const embed = resolveEmbedHtml(rawUrl, section.shortTitle);
     const posterSrc = section.screens && section.screens[0] ? section.screens[0].src : 'assets/screens/panel-principal.png';
+    const embed = resolveEmbedHtml(rawUrl, section.shortTitle, {
+      autoplay: false,
+      controls: false,
+      poster: posterSrc
+    });
     const isDone = completedModules.has(section.id);
+    const durationLabel = section.duration ? `Cápsula · ${section.duration}` : 'Cápsula de capacitación';
     const storyboardItems = (section.storyboard || [])
       .map(step => `<li>${escapeHtml(step)}</li>`)
       .join('');
@@ -218,7 +227,7 @@
         <div class="reel-placeholder">
           <img src="${escapeHtml(posterSrc)}" alt="" class="reel-placeholder-bg" aria-hidden="true">
           <div class="reel-placeholder-top">
-            <span class="reel-meta-label">Cápsula 9:16</span>
+            <span class="reel-meta-label">Cápsula en video</span>
             <span class="reel-duration-text">${escapeHtml(section.duration || '50 seg')}</span>
           </div>
           <div class="reel-placeholder-center">
@@ -226,7 +235,7 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
             </div>
             <h4>${escapeHtml(section.shortTitle)}</h4>
-            <p>Espacio listo para el video vertical del equipo WhiteCode</p>
+            <p>Espacio listo para la cápsula de capacitación del equipo WhiteCode</p>
           </div>
           <div class="reel-placeholder-bottom">
             ${
@@ -246,11 +255,11 @@
 
     const playOverlay = embed
       ? `<button type="button" class="reel-play-overlay" data-open-reel-modal="${section.id}"
-           aria-label="Reproducir ${escapeHtml(section.shortTitle)} en pantalla completa">
+           aria-label="Reproducir cápsula de ${escapeHtml(section.shortTitle)} en pantalla completa">
            <span class="reel-play-overlay-icon" aria-hidden="true">
-             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
            </span>
-           <span class="reel-play-overlay-text">Reproducir en grande</span>
+           <span class="reel-play-overlay-text">Reproducir cápsula</span>
          </button>`
       : '';
 
@@ -258,7 +267,7 @@
       <div class="reel-frame">
         <div class="reel-viewport">${viewportContent}${playOverlay}</div>
         <div class="reel-meta-footer">
-          <span>${embed ? (isLocalVideo ? 'Video conectado · clic para ampliar' : 'Video conectado · 9:16') : 'Video de capacitación · 9:16'}</span>
+          <span>${escapeHtml(durationLabel)}</span>
           ${
             section.type === 'module'
               ? `<button type="button" class="reel-mark-btn ${isDone ? 'is-done' : ''}" data-toggle-done="${section.id}">
@@ -313,7 +322,7 @@
                 <span>Descargar e Instalar</span>
               </a>
               <a href="#paso-1" class="portal-btn btn-hero-outline">Recorrer Pasos 1 → 6</a>
-              <a href="#galeria-reels" class="portal-btn btn-hero-ghost">Ver Reels</a>
+              <a href="#galeria-reels" class="portal-btn btn-hero-ghost">Ver Videoteca</a>
             </div>
           </div>
 
@@ -364,7 +373,7 @@
           <h3 class="p-card-title">Cómo usar este centro de capacitación</h3>
           <ul class="feature-bullet-list">
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Instalación visual:</strong> Descarga el ejecutable de Windows y sigue los 4 pasos ilustrados para PC y tablet.</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Lógica paso a paso:</strong> Cada módulo del menú izquierdo incluye reglas de negocio, capturas reales ampliables y su video 9:16.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Lógica paso a paso:</strong> Cada módulo del menú izquierdo incluye reglas de negocio, capturas reales ampliables y su cápsula en video.</span></li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Validación con el cliente:</strong> Marca cada tema revisado y completa el checklist de entrega en la última sección.</span></li>
           </ul>
         </section>
@@ -1179,6 +1188,7 @@
   }
 
   function renderPwaAccess(sec) {
+    const hasPwaVideo = Boolean((REELS[sec.id] || '').trim());
     const pwaSectionForReel = {
       ...sec,
       duration: '45 seg',
@@ -1225,7 +1235,7 @@
         ${renderPwaBrowserVisual(pwaBrowserTab)}
       </section>
 
-      <div class="module-layout">
+      <div class="module-layout${hasPwaVideo ? '' : ' module-layout--single'}">
         <div class="module-col-left">
           <section class="p-card">
             <h3 class="p-card-title">Primer ingreso y seguridad administrativa</h3>
@@ -1278,9 +1288,7 @@
           ])}
         </div>
 
-        <div class="module-col-right">
-          ${renderReelCard(pwaSectionForReel)}
-        </div>
+        ${hasPwaVideo ? `<div class="module-col-right">${renderReelCard(pwaSectionForReel)}</div>` : ''}
       </div>
     `;
   }
@@ -1376,12 +1384,17 @@
   }
 
   /* ========================================================================
-     VIDEOTECA DE REELS (CON TABS SUBRAYADAS, SIN PILLS FLOTANTES)
+     VIDEOTECA DE CÁPSULAS (FORMATO PANORÁMICO 16:9, SIN PILLS FLOTANTES)
      ======================================================================== */
 
   function renderReelsGallery(sec) {
-    const reelSections = [SECTIONS['pwa-acceso'], ...TRACKABLE_MODULE_IDS.map(id => SECTIONS[id])].filter(Boolean);
-    const filtered = reelSections.filter(item => {
+    const includePwa = Boolean((REELS['pwa-acceso'] || '').trim());
+    const videoSections = [
+      ...(includePwa ? [SECTIONS['pwa-acceso']] : []),
+      ...TRACKABLE_MODULE_IDS.map(id => SECTIONS[id])
+    ].filter(Boolean);
+
+    const filtered = videoSections.filter(item => {
       if (galleryFilter === 'all') return true;
       if (galleryFilter === 'inicio') return item.id === 'pwa-acceso' || item.reelFilter === 'inicio';
       return item.reelFilter === galleryFilter;
@@ -1391,32 +1404,38 @@
       .map(item => {
         const poster = item.screens && item.screens[0] ? item.screens[0].src : 'assets/screens/login.png';
         const hasVideo = Boolean((REELS[item.id] || '').trim());
-        const duration = item.duration || '45 seg';
+        const duration = item.duration || '50 seg';
+        const thumbInner = `
+          <img src="${escapeHtml(poster)}" alt="${escapeHtml(item.shortTitle)}" loading="lazy">
+          <div class="reel-placeholder-top">
+            <span class="reel-meta-label">${hasVideo ? 'Disponible' : 'Próximamente'}</span>
+            <span class="reel-duration-text">${escapeHtml(duration)}</span>
+          </div>
+          <div class="reel-play-ring" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+          </div>
+          <span class="reel-gallery-cat">${escapeHtml(item.category)}</span>
+        `;
+        const thumbHtml = hasVideo
+          ? `<button type="button" class="reel-gallery-thumb" data-open-reel-modal="${item.id}"
+               aria-label="Reproducir cápsula: ${escapeHtml(item.shortTitle)}">${thumbInner}</button>`
+          : `<a href="#${item.id}" class="reel-gallery-thumb">${thumbInner}</a>`;
+
         return `
-          <a href="#${item.id}" class="reel-gallery-card">
-            <div class="reel-gallery-thumb">
-              <img src="${escapeHtml(poster)}" alt="${escapeHtml(item.shortTitle)}" loading="lazy">
-              <div class="reel-placeholder-top">
-                <span class="reel-meta-label">${hasVideo ? 'Disponible' : 'Guion listo'}</span>
-                <span class="reel-duration-text">${escapeHtml(duration)}</span>
-              </div>
-              <div class="reel-play-ring" style="width:46px;height:46px;margin:auto;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
-              </div>
-              <span class="reel-gallery-cat">${escapeHtml(item.category)}</span>
-            </div>
-            <div class="reel-gallery-info">
+          <article class="reel-gallery-card">
+            ${thumbHtml}
+            <a href="#${item.id}" class="reel-gallery-info">
               <h3>${escapeHtml(item.shortTitle)}</h3>
-              <p>Abrir guía y reproductor 9:16 →</p>
-            </div>
-          </a>
+              <p>Ver guía paso a paso →</p>
+            </a>
+          </article>
         `;
       })
       .join('');
 
     const filters = [
-      { id: 'all', label: 'Todos (11)' },
-      { id: 'inicio', label: 'Acceso e Inicio' },
+      { id: 'all', label: `Todas (${videoSections.length})` },
+      { id: 'inicio', label: includePwa ? 'Acceso e Inicio' : 'Inicio' },
       { id: 'jornada', label: 'Jornada Diaria (Pasos 1–6)' },
       { id: 'gestion', label: 'Personal, Resultados y Config.' }
     ];
@@ -1606,7 +1625,7 @@
   }
 
   /* ========================================================================
-     MODALES (LIGHTBOX, AYUDA REEL) Y DRAWER MÓVIL
+     MODALES (LIGHTBOX, REPRODUCTOR Y AYUDA DE VIDEO) Y DRAWER MÓVIL
      ======================================================================== */
 
   function openLightbox(src, caption) {
@@ -1633,7 +1652,7 @@
     const modal = document.getElementById('reel-help-modal');
     const snippet = document.getElementById('reel-help-snippet');
     if (!modal || !snippet) return;
-    snippet.textContent = `window.EDS_REEL_VIDEOS = {\n  // ...\n  '${sectionId}': 'https://www.youtube.com/shorts/TU_VIDEO_ID',\n};`;
+    snippet.textContent = `window.EDS_REEL_VIDEOS = {\n  // ...\n  '${sectionId}': 'assets/videos/${sectionId}.mp4',\n};`;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -1656,7 +1675,7 @@
     const rawUrl = (REELS[sectionId] || '').trim();
     if (!modal || !stage || !section || !rawUrl) return;
 
-    const player = resolveEmbedHtml(rawUrl, section.shortTitle, true);
+    const player = resolveEmbedHtml(rawUrl, section.shortTitle, { autoplay: true, controls: true });
     if (!player) return;
 
     lastReelFocus = document.activeElement;
@@ -1760,13 +1779,8 @@
       if (!video.videoWidth || !video.videoHeight) return;
       const viewport = video.closest('.reel-viewport');
       if (!viewport) return;
-      const horizontal = video.videoWidth / video.videoHeight > 1.05;
-      viewport.classList.toggle('is-horizontal', horizontal);
-      if (horizontal) {
-        viewport.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
-      } else {
-        viewport.style.aspectRatio = '';
-      }
+      const vertical = video.videoWidth / video.videoHeight < 0.95;
+      viewport.classList.toggle('is-vertical', vertical);
     }, true);
 
     document.addEventListener('keydown', e => {

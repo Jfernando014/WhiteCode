@@ -1,10 +1,10 @@
 /**
  * WHITECODE — CONFIGURACIÓN Y CONTENIDO DEL PORTAL EDS BELLAVISTA
  *
- * Para actualizar el instalador o agregar los videos tipo Reels / TikTok:
+ * Para actualizar el instalador o agregar cápsulas de video:
  *   1. Cambia `EDS_SITE_CONFIG.installerUrl` con el enlace directo de GitHub Releases o Google Drive.
- *   2. Pega el enlace de cada video en `EDS_REEL_VIDEOS` (soporta YouTube Shorts, Google Drive,
- *      TikTok o un archivo .mp4 local en `assets/videos/nombre.mp4`).
+ *   2. Asigna el archivo .mp4 local (en `assets/videos/`) o el enlace de YouTube / Google Drive
+ *      en `EDS_REEL_VIDEOS`.
  */
 
 window.EDS_SITE_CONFIG = {
@@ -18,16 +18,15 @@ window.EDS_SITE_CONFIG = {
 };
 
 /**
- * MAPA CENTRALIZADO DE VIDEOS DE CAPACITACIÓN
- * Pega el enlace (o la ruta local) entre comillas para activar automáticamente el reproductor de ese módulo.
+ * MAPA CENTRALIZADO DE CÁPSULAS DE CAPACITACIÓN (FORMATO PANORÁMICO)
+ * Pega la ruta local (.mp4) o el enlace entre comillas para activar el reproductor de ese módulo.
  * Ejemplos válidos:
- *   - 'https://www.youtube.com/shorts/XXXXXXXXXXX'
- *   - 'https://drive.google.com/file/d/FILE_ID/view'
  *   - 'assets/videos/paso-1.mp4'
+ *   - 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
+ *   - 'https://drive.google.com/file/d/FILE_ID/view'
  *
- * Formato: el marco de la cápsula es vertical (9:16), pero los .mp4 horizontales
- * (grabaciones de pantalla) se muestran completos con bandas arriba y abajo.
- * No es necesario recortarlos ni regrabarlos en vertical.
+ * Formato: cápsulas breves en grabación horizontal (16:9 HD) para mantener máxima
+ * legibilidad de botones, tablas y cifras al reproducirse en pantalla completa.
  */
 window.EDS_REEL_VIDEOS = {
   'pwa-acceso': '',
@@ -300,7 +299,7 @@ window.EDS_SECTIONS = {
     route: '/',
     title: 'Panel Principal y Navegación Operativa',
     lead: 'Punto de entrada diario del administrador: muestra el estado de la jornada actual, alertas críticas de combustible y accesos directos a todos los módulos.',
-    duration: '45 seg',
+    duration: '31 seg',
     whatItDoes: 'Resume de un vistazo el pulso operativo de la estación antes de iniciar el cierre diario, agrupando la navegación en Operación, Personal, Control de combustible, Resultados y Configuración.',
     steps: [
       {
@@ -331,7 +330,7 @@ window.EDS_SECTIONS = {
       'Mostrar ingreso tras el login y recorrido rápido de 5 s por el menú lateral.',
       'Señalar el indicador de Jornada del día y la campana de alertas superior.',
       'Contraer y expandir el menú para demostrar cómo se gana espacio en pantalla.',
-      'Hacer clic en «Jornada del día» para conectar con el siguiente Reel (Paso 1).'
+      'Hacer clic en «Jornada del día» para conectar con la siguiente cápsula (Paso 1).'
     ]
   },
 
@@ -393,7 +392,7 @@ window.EDS_SECTIONS = {
     route: '/jornada/vendedores',
     title: 'Paso 2 · Cierre por vendedor y canasta',
     lead: 'Digitaliza las planillas 289 y tirillas de Dominus por cada vendedor, calcula descuadres al instante, permite notas tipo Excel por celda y soporta restablecimiento seguro.',
-    duration: '60 seg',
+    duration: '59 seg',
     whatItDoes: 'Centraliza efectivo, GA, Credibanco, QR, redenciones, galones vendidos por combustible y productos de canasta (lubricantes, aditivos y mercancía varia) para comparar lo entregado contra la tirilla de Dominus.',
     steps: [
       {
@@ -444,7 +443,7 @@ window.EDS_SECTIONS = {
     route: '/jornada/electronicos',
     title: 'Paso 3 · Medios electrónicos (Credibanco, QR y Puntos)',
     lead: 'Concilia los comprobantes de datáfono por franquicia, las transacciones QR de Redeban y los totales de Puntos Colombia frente a lo declarado en el Paso 2.',
-    duration: '55 seg',
+    duration: '56 seg',
     whatItDoes: 'Cruza los tres medios electrónicos en pestañas dedicadas, aplica la tasa de comisión Credibanco vigente (2,65 %) y alerta cualquier diferencia antes de marcar el paso como completado.',
     steps: [
       {
@@ -495,7 +494,7 @@ window.EDS_SECTIONS = {
     route: '/jornada/caja',
     title: 'Paso 4 · Consolidado, saldo en caja y fondo de ahorro',
     lead: 'Cuadra el saldo acumulado de efectivo en planilla contra Dominus, monitorea el fondo de ahorro para arriendo, revisa gastos del día y genera el PDF final anexado.',
-    duration: '60 seg',
+    duration: '59 seg',
     whatItDoes: 'Calcula el saldo de efectivo acumulado de la estación (movimientos de caja + efectivo diario del Paso 2), lo contrasta contra el saldo digitado de Dominus y permite anexar la tabla de saldo al PDF del consolidado.',
     steps: [
       {
@@ -647,7 +646,7 @@ window.EDS_SECTIONS = {
     route: '/personal/turnos',
     title: 'Vendedores, Malla de Turnos y Horas Extra',
     lead: 'Administra el equipo de isleros, programa la malla mensual con rotación automática 2×2 y liquida las horas efectivas y recargos de cada quincena sin cálculos manuales.',
-    duration: '55 seg',
+    duration: '1 min 10 s',
     whatItDoes: 'Separa el catálogo de trabajadores (activos/inactivos con historial intacto), la programación mensual con semáforo de cobertura día/noche/apoyo y la planilla de horas extra calculada a partir de las jornadas cerradas.',
     steps: [
       {
@@ -691,7 +690,7 @@ window.EDS_SECTIONS = {
     route: '/resultados/incentivos',
     title: 'Resultados, Metas, Rendimiento e Incentivos',
     lead: 'Analiza el desempeño real de la estación y de cada vendedor con comparativas justas por turno, cumplimiento de metas anuales e incentivos automáticos por aditivos.',
-    duration: '60 seg',
+    duration: '1 min 01 s',
     whatItDoes: 'Reúne el bloque analítico completo: metas y cumplimiento, ganancia por combustible, variación mensual, estadísticas de ventas, rendimiento frente a la estación e incentivos por aditivos vendidos.',
     steps: [
       {
@@ -750,7 +749,7 @@ window.EDS_SECTIONS = {
     route: '/configuracion/parametros/colores',
     title: 'Configuración, Colores Personalizados y Respaldos',
     lead: 'Personaliza los colores de combustibles, turnos y vendedores, gestiona las alertas de autonomía y protege la base de datos con copias de seguridad y restauración auditada.',
-    duration: '50 seg',
+    duration: '1 min 48 s',
     whatItDoes: 'Centraliza toda la parametrización del negocio: tablas de aforo, tanques, umbrales de autonomía, precios de combustible, catálogo de productos, paleta visual editable y respaldos PostgreSQL.',
     steps: [
       {
@@ -798,10 +797,10 @@ window.EDS_SECTIONS = {
     id: 'galeria-reels',
     type: 'reels-gallery',
     category: 'Videoteca de Capacitación',
-    shortTitle: 'Galería de Reels (9:16)',
+    shortTitle: 'Videoteca de Cápsulas',
     icon: 'play',
-    title: 'Videoteca de Capacitación — Cápsulas tipo Reels',
-    lead: 'Recorre toda la lógica de EDS Bellavista en micro-videos verticales de menos de 1 minuto. Haz clic en cualquier cápsula para abrir su módulo con guía paso a paso y reproductor.'
+    title: 'Videoteca de Capacitación — Cápsulas Breves',
+    lead: 'Recorre toda la lógica de EDS Bellavista en cápsulas breves en formato panorámico para ver con claridad cada botón y cifra. Reproduce cualquier video en pantalla completa o abre su guía paso a paso.'
   },
 
   soporte: {
